@@ -1,4 +1,7 @@
-# Memory-Optimized 24GB VRAM LoRA Config (RTX 3090 / RTX 4090 / L4 / T4-16GB)
+# Memory-Optimized 16-24GB VRAM LoRA Config (Colab T4 / L4 / RTX 3090 / RTX 4090)
+# Whisper large-v3-turbo is 809M params (~1.6 GB in fp16), so pure fp16 LoRA +
+# gradient checkpointing fits cleanly in 16 GB VRAM without fragile 8-bit quantization,
+# enabling lossless adapter merging and CTranslate2 export.
 model:
   base_model_id: "openai/whisper-large-v3-turbo"
   language: "en"
@@ -6,7 +9,7 @@ model:
   preserve_gain_floor: false
   reference_log_max: 0.0
   semantic_init_special_tokens: true
-  load_in_8bit: true
+  load_in_8bit: false
 
 lora:
   r: 16

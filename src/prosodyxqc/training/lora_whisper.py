@@ -103,10 +103,12 @@ def train_whisper_lora(
 
     model = WhisperForConditionalGeneration.from_pretrained(base_model_id, **load_kwargs)
     model.config.use_cache = False
+    model.config.forced_decoder_ids = None
     model.generation_config.language = model_cfg.get("language", "en")
     model.generation_config.task = model_cfg.get("task", "transcribe")
     model.generation_config.forced_decoder_ids = None
     model.generation_config.suppress_tokens = []
+    model.generation_config.use_cache = True
 
     added_embs = resize_and_initialize_embeddings(
         model,
@@ -117,6 +119,8 @@ def train_whisper_lora(
 
     if model_cfg.get("load_in_8bit", False):
         model = prepare_model_for_kbit_training(model)
+    elif bool(train_cfg.get("gradient_checkpointing", True)):
+        model.enable_input_require_grads()
 
     peft_config = LoraConfig(
         r=int(lora_cfg.get("r", 32)),
@@ -184,26 +188,50 @@ def train_whisper_lora(
     use_bf16 = bool(train_cfg.get("bf16", False)) and torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     use_fp16 = bool(train_cfg.get("fp16", False)) and torch.cuda.is_available() and not use_bf16
 
+    per_dev_bs = int(train_cfg.get("per_device_train_batch_size", 8))
+    grad_accum = int(train_cfg.get("gradient_accumulation_steps", 4))
+    num_epochs = float(train_cfg.get("num_train_epochs", 5))
+    steps_per_epoch = max(1, len(train_ds) // max(1, per_dev_bs * grad_accum))
+    est_total_steps = max_steps_override if max_steps_override > 0 else int(steps_per_epoch * num_epochs)
+
+    eval_strategy = str(train_cfg.get("eval_strategy", "steps"))
+    save_strategy = str(train_cfg.get("save_strategy", "steps"))
+    eval_steps = int(train_cfg.get("eval_steps", 100))
+    save_steps = int(train_cfg.get("save_steps", 100))
+    logging_steps = int(train_cfg.get("logging_steps", 10))
+
+    # Auto-adapt to epoch-level eval/save on small starter datasets so checkpoints & metrics always run
+    if eval_strategy == "steps" and est_total_steps < eval_steps:
+        print(
+            f"[ProsodyXQC] Small dataset detected (~{est_total_steps} steps < eval_steps={eval_steps}); "
+            "switching eval/save strategy to 'epoch'."
+        )
+        eval_strategy = "epoch"
+        save_strategy = "epoch"
+        logging_steps = max(1, min(logging_steps, steps_per_epoch))
+
+    grad_ckpt = bool(train_cfg.get("gradient_checkpointing", True))
     training_args = Seq2SeqTrainingArguments(
         output_dir=str(output_dir),
-        num_train_epochs=float(train_cfg.get("num_train_epochs", 5)),
+        num_train_epochs=num_epochs,
         max_steps=max_steps_override,
-        per_device_train_batch_size=int(train_cfg.get("per_device_train_batch_size", 8)),
+        per_device_train_batch_size=per_dev_bs,
         per_device_eval_batch_size=int(train_cfg.get("per_device_eval_batch_size", 8)),
-        gradient_accumulation_steps=int(train_cfg.get("gradient_accumulation_steps", 4)),
+        gradient_accumulation_steps=grad_accum,
         learning_rate=float(train_cfg.get("learning_rate", 1.5e-4)),
         warmup_ratio=float(train_cfg.get("warmup_ratio", 0.08)),
         lr_scheduler_type=str(train_cfg.get("lr_scheduler_type", "cosine")),
         weight_decay=float(train_cfg.get("weight_decay", 0.01)),
         bf16=use_bf16,
         fp16=use_fp16,
-        gradient_checkpointing=bool(train_cfg.get("gradient_checkpointing", True)),
-        eval_strategy=str(train_cfg.get("eval_strategy", "steps")),
-        eval_steps=int(train_cfg.get("eval_steps", 100)),
-        save_strategy=str(train_cfg.get("save_strategy", "steps")),
-        save_steps=int(train_cfg.get("save_steps", 100)),
+        gradient_checkpointing=grad_ckpt,
+        gradient_checkpointing_kwargs={"use_reentrant": False} if grad_ckpt else None,
+        eval_strategy=eval_strategy,
+        eval_steps=eval_steps if eval_strategy == "steps" else None,
+        save_strategy=save_strategy,
+        save_steps=save_steps if save_strategy == "steps" else None,
         save_total_limit=int(train_cfg.get("save_total_limit", 3)),
-        logging_steps=int(train_cfg.get("logging_steps", 10)),
+        logging_steps=logging_steps,
         generation_max_length=int(train_cfg.get("generation_max_length", 256)),
         predict_with_generate=bool(train_cfg.get("predict_with_generate", True)),
         load_best_model_at_end=bool(train_cfg.get("load_best_model_at_end", True)),
