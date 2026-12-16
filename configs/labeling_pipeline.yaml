@@ -1,0 +1,46 @@
+# Automated Pseudo-Labeling Pipeline Configuration
+schema_version: "1.0"
+sample_rate: 16000
+close_order: "lifo"  # Strict LIFO nesting: [loud][frustrated] ... [/frustrated][/loud]
+
+alignment:
+  backend: "auto"  # auto | whisperx | faster_whisper | energy_vad
+  whisper_model: "large-v3-turbo"
+  device: "auto"
+  compute_type: "float16"
+
+emotion:
+  backend: "auto"  # auto | emotion2vec | acoustic
+  model_id: "iic/emotion2vec_plus_large"
+  window_sec: 3.0
+  stride_sec: 1.5
+  confidence_threshold: 0.55
+
+acoustics:
+  intensity_thresholds:
+    whisper_rel_rms_db: -9.5
+    whisper_min_flatness: 0.14
+    calm_rel_rms_db: -2.0
+    loud_rel_rms_db: 5.0
+    shout_rel_rms_db: 9.8
+    shout_min_effort_tilt_delta_db: 2.5
+  emphasis:
+    prominence_threshold: 1.65
+    max_emphasized_ratio: 0.25
+    enable_on_neutral: true
+
+packing:
+  enabled: true
+  min_window_sec: 8.0
+  max_window_sec: 27.5
+  pause_min_sec: 0.35
+  pause_max_sec: 0.75
+  contrastive_probability: 0.70
+
+dataset_mix:
+  target_neutral_ratio: 0.30  # Keep ~25-35% clean untagged neutral speech to prevent tag hallucinations
+  splits:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+  seed: 42

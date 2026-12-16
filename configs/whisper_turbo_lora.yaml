@@ -1,0 +1,63 @@
+# Primary LoRA Fine-Tuning Config: openai/whisper-large-v3-turbo
+# Recommended hardware: 1x A100-40GB / L40S-48GB / RTX 4090-24GB
+model:
+  base_model_id: "openai/whisper-large-v3-turbo"
+  language: "en"
+  task: "transcribe"
+  preserve_gain_floor: false  # false = 100% CTranslate2/Faster-Whisper compatible (uses packed contrastive windows)
+  reference_log_max: 0.0      # Used only when preserve_gain_floor: true
+  semantic_init_special_tokens: true
+
+lora:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  bias: "none"
+  # Apply LoRA to BOTH Audio Encoder (preserve loudness/pitch/effort) AND Text Decoder (emit inline tags)
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "out_proj"
+    - "fc1"
+    - "fc2"
+  # CRITICAL: keep resized special-token embeddings & output head trainable and saved inside adapter
+  modules_to_save:
+    - "embed_tokens"
+    - "proj_out"
+
+data:
+  train_manifest: "data/processed/train.jsonl"
+  val_manifest: "data/processed/val.jsonl"
+  test_manifest: "data/processed/test.jsonl"
+  max_audio_sec: 30.0
+  max_label_tokens: 448
+  enable_gain_jitter_db: 2.0  # Mild mic-gain jitter (+/- 2 dB) during training
+
+training:
+  output_dir: "checkpoints/whisper-large-v3-turbo-prosody-lora"
+  num_train_epochs: 5
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 4  # Effective batch size = 32
+  learning_rate: 1.5e-4
+  warmup_ratio: 0.08
+  lr_scheduler_type: "cosine"
+  weight_decay: 0.01
+  bf16: true
+  fp16: false
+  gradient_checkpointing: true
+  eval_strategy: "steps"
+  eval_steps: 100
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 3
+  logging_steps: 10
+  generation_max_length: 256
+  predict_with_generate: true
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_combined_score"
+  greater_is_better: true
+  dataloader_num_workers: 4
+  seed: 42
+  report_to: ["tensorboard"]

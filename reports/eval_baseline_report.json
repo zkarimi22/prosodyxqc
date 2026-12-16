@@ -1,0 +1,108 @@
+{
+  "num_samples": 26,
+  "plain_wer": 0.0,
+  "normalized_wer": 0.0,
+  "tag_micro_precision": 0.5849,
+  "tag_micro_recall": 0.5536,
+  "tag_micro_f1": 0.5688,
+  "tag_macro_f1": 0.2523,
+  "intensity_f1": 0.5714,
+  "emotion_f1": 0.1379,
+  "emphasis_f1": 0.4068,
+  "mean_span_iou": 0.6452,
+  "neutral_samples": 2,
+  "neutral_hallucination_rate": 1.0,
+  "grammar_validity_rate": 1.0,
+  "per_tag": {
+    "whisper": {
+      "tag": "whisper",
+      "support": 2,
+      "predicted": 1,
+      "true_positives": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "calm": {
+      "tag": "calm",
+      "support": 3,
+      "predicted": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "loud": {
+      "tag": "loud",
+      "support": 6,
+      "predicted": 7,
+      "true_positives": 5,
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1": 0.7692
+    },
+    "shout": {
+      "tag": "shout",
+      "support": 2,
+      "predicted": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "excited": {
+      "tag": "excited",
+      "support": 4,
+      "predicted": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "frustrated": {
+      "tag": "frustrated",
+      "support": 4,
+      "predicted": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "angry": {
+      "tag": "angry",
+      "support": 4,
+      "predicted": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "sad": {
+      "tag": "sad",
+      "support": 3,
+      "predicted": 1,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "urgent": {
+      "tag": "urgent",
+      "support": 3,
+      "predicted": 10,
+      "true_positives": 2,
+      "precision": 0.2,
+      "recall": 0.6667,
+      "f1": 0.3077
+    },
+    "emphasis": {
+      "tag": "emphasis",
+      "support": 25,
+      "predicted": 34,
+      "true_positives": 23,
+      "precision": 0.6765,
+      "recall": 0.92,
+      "f1": 0.7797
+    }
+  }
+}

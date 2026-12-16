@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Checkpoints & large model weights
+checkpoints/
+outputs/
+merged_model/
+ct2_model/
+wandb/
+runs/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Raw cache downloads (keep data/processed starter dataset & manifests tracked or reproducible)
+data/raw/
+data/cache/
+.hf_cache/
+
+# Secrets & env
+.env
+.env.local
+*.key

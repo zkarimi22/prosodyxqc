@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ProsodyXQC Dataset Inspector</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+  h1 { margin: 0 0 8px 0; font-size: 24px; }
+  .summary { background: #1e293b; padding: 16px; border-radius: 10px; margin-bottom: 18px; }
+  .stat-chip { display: inline-block; padding: 4px 10px; margin: 4px 6px 4px 0; border-radius: 999px; border: 1px solid #475569; font-size: 13px; background: #0f172a; }
+  .controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  input, select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  th, td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #0f172a; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #94a3b8; }
+  .transcript { font-size: 15px; line-height: 1.6; max-width: 620px; }
+  .tag-pill { padding: 2px 6px; border-radius: 5px; font-family: monospace; font-size: 12px; font-weight: 600; }
+  .meta { font-size: 12px; color: #94a3b8; white-space: nowrap; }
+  audio { height: 34px; width: 230px; }
+</style>
+</head>
+<body>
+  <h1>ProsodyXQC — Dataset &amp; Prosody Tag Inspector</h1>
+  <div class="summary">
+    <div><b>Total Samples:</b> 152 &nbsp;|&nbsp;
+         <b>Valid Schema:</b> 152/152 &nbsp;|&nbsp;
+         <b>Neutral Untagged:</b> 42 (27.6%) &nbsp;|&nbsp;
+         <b>Total Duration:</b> 15.25 min</div>
+    <div style="margin-top:10px"><span class="stat-chip" style="border-color:#6366f1"><b>whisper</b>: 18</span> <span class="stat-chip" style="border-color:#0ea5e9"><b>calm</b>: 16</span> <span class="stat-chip" style="border-color:#f59e0b"><b>loud</b>: 26</span> <span class="stat-chip" style="border-color:#ef4444"><b>shout</b>: 8</span> <span class="stat-chip" style="border-color:#10b981"><b>excited</b>: 25</span> <span class="stat-chip" style="border-color:#f97316"><b>frustrated</b>: 20</span> <span class="stat-chip" style="border-color:#dc2626"><b>angry</b>: 11</span> <span class="stat-chip" style="border-color:#64748b"><b>sad</b>: 17</span> <span class="stat-chip" style="border-color:#e11d48"><b>urgent</b>: 18</span> <span class="stat-chip" style="border-color:#a855f7"><b>emphasis</b>: 85</span></div>
+  </div>
+  <div class="controls">
+    <input id="q" type="text" placeholder="Search text or tag (e.g. [frustrated], emphasis)..." oninput="filterRows()" style="min-width:300px" />
+    <select id="split" onchange="filterRows()">
+      <option value="">All Splits</option>
+      <option value="train">train</option>
+      <option value="val">val</option>
+      <option value="test">test</option>
+    </select>
+    <select id="source" onchange="filterRows()">
+      <option value="">All Sources</option>
+      <option value="ylacombe/expresso">ylacombe/expresso</option>
+      <option value="openslr/librispeech_asr">openslr/librispeech_asr</option>
+      <option value="synthetic_edge_tts">synthetic_edge_tts</option>
+      <option value="synthetic_contrastive">synthetic_contrastive</option>
+      <option value="packed_contrastive">packed_contrastive</option>
+    </select>
+  </div>
+  <table>
+    <thead><tr><th>Sample</th><th>Prosody-Tagged Transcript</th><th>Acoustics</th><th>Audio</th></tr></thead>
+    <tbody id="tbody">
+      
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he went in and examined his letters but there was nothing from carrie">
+              <td><code>libri_2277-149896-0015</code><br><span class="meta">openslr/librispeech_asr · train · 3.675s</span></td>
+              <td class="transcript">He went in and examined his letters but there was nothing from carrie</td>
+              <td class="meta">RMS: -24.52 dBFS<br>F0: 194.12 Hz<br>Flat: 0.0301</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0015.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="while the danger had not lessened it had not as yet materialised and with him no news was good news">
+              <td><code>libri_2277-149896-0009</code><br><span class="meta">openslr/librispeech_asr · train · 5.815s</span></td>
+              <td class="transcript">While the danger had not lessened it had not as yet materialised and with him no news was good news</td>
+              <td class="meta">RMS: -24.22 dBFS<br>F0: 199.01 Hz<br>Flat: 0.0276</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0009.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="after a time he gave up waiting and drearily headed for the madison car">
+              <td><code>libri_2277-149896-0014</code><br><span class="meta">openslr/librispeech_asr · train · 4.07s</span></td>
+              <td class="transcript">After a time he gave up waiting and drearily headed for the madison car</td>
+              <td class="meta">RMS: -23.69 dBFS<br>F0: 191.69 Hz<br>Flat: 0.0326</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0014.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he would see how things turned out to morrow and then he would talk to her they were going to meet as usual">
+              <td><code>libri_2277-149896-0007</code><br><span class="meta">openslr/librispeech_asr · train · 5.375s</span></td>
+              <td class="transcript">He would see how things turned out to morrow and then he would talk to her they were going to meet as usual</td>
+              <td class="meta">RMS: -22.37 dBFS<br>F0: 207.4 Hz<br>Flat: 0.0095</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0007.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="she had not been able to get away this morning">
+              <td><code>libri_2277-149896-0012</code><br><span class="meta">openslr/librispeech_asr · train · 2.495s</span></td>
+              <td class="transcript">She had not been able to get away this morning</td>
+              <td class="meta">RMS: -24.08 dBFS<br>F0: 190.62 Hz<br>Flat: 0.0321</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0012.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="so little did he consider drouet that it never once occurred to him to worry about his finding out">
+              <td><code>libri_2277-149896-0010</code><br><span class="meta">openslr/librispeech_asr · train · 5.275s</span></td>
+              <td class="transcript">So little did he consider drouet that it never once occurred to him to worry about his finding out</td>
+              <td class="meta">RMS: -24.3 dBFS<br>F0: 190.99 Hz<br>Flat: 0.019</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0010.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he could arrange that satisfactorily for carrie would be glad to wait if necessary">
+              <td><code>libri_2277-149896-0006</code><br><span class="meta">openslr/librispeech_asr · train · 4.97s</span></td>
+              <td class="transcript">He could arrange that satisfactorily for carrie would be glad to wait if necessary</td>
+              <td class="meta">RMS: -21.65 dBFS<br>F0: 192.77 Hz<br>Flat: 0.0095</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0006.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="but he compromised by telling the boy that there would be no reply">
+              <td><code>libri_2277-149896-0019</code><br><span class="meta">openslr/librispeech_asr · train · 3.56s</span></td>
+              <td class="transcript">But he compromised by telling the boy that there would be no reply</td>
+              <td class="meta">RMS: -22.02 dBFS<br>F0: 189.29 Hz<br>Flat: 0.0155</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0019.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he also thought of his managerial position">
+              <td><code>libri_2277-149896-0003</code><br><span class="meta">openslr/librispeech_asr · train · 2.84s</span></td>
+              <td class="transcript">He also thought of his managerial position</td>
+              <td class="meta">RMS: -21.1 dBFS<br>F0: 195.12 Hz<br>Flat: 0.0119</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he was in a fevered state of mind owing to the blight his wife&#x27;s action threatened to cast upon his entire future">
+              <td><code>libri_2277-149896-0000</code><br><span class="meta">openslr/librispeech_asr · train · 6.59s</span></td>
+              <td class="transcript">He was in a fevered state of mind owing to the blight his wife&#x27;s action threatened to cast upon his entire future</td>
+              <td class="meta">RMS: -25.2 dBFS<br>F0: 174.16 Hz<br>Flat: 0.0339</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0000.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="fortunately there was nothing from his wife either">
+              <td><code>libri_2277-149896-0016</code><br><span class="meta">openslr/librispeech_asr · train · 2.785s</span></td>
+              <td class="transcript">Fortunately there was nothing from his wife either</td>
+              <td class="meta">RMS: -21.52 dBFS<br>F0: 186.04 Hz<br>Flat: 0.0244</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0016.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="many little wrinkles gathered between his eyes as he contemplated this and his brow moistened">
+              <td><code>libri_2277-149896-0005</code><br><span class="meta">openslr/librispeech_asr · train · 5.6s</span></td>
+              <td class="transcript">Many little wrinkles gathered between his eyes as he contemplated this and his brow moistened</td>
+              <td class="meta">RMS: -21.36 dBFS<br>F0: 184.59 Hz<br>Flat: 0.0111</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="he grew restless as he ruminated and then decided that perhaps it was nothing">
+              <td><code>libri_2277-149896-0011</code><br><span class="meta">openslr/librispeech_asr · train · 4.465s</span></td>
+              <td class="transcript">He grew restless as he ruminated and then decided that perhaps it was nothing</td>
+              <td class="meta">RMS: -24.87 dBFS<br>F0: 185.88 Hz<br>Flat: 0.024</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0011.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="his first impulse was to write but four words in reply go to the devil">
+              <td><code>libri_2277-149896-0018</code><br><span class="meta">openslr/librispeech_asr · train · 4.545s</span></td>
+              <td class="transcript">His first impulse was to write but four words in reply go to the devil</td>
+              <td class="meta">RMS: -20.36 dBFS<br>F0: 204.06 Hz<br>Flat: 0.0148</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0018.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="hurstwood walked the floor mentally arranging the chief points of his situation">
+              <td><code>libri_2277-149896-0002</code><br><span class="meta">openslr/librispeech_asr · train · 4.835s</span></td>
+              <td class="transcript">Hurstwood walked the floor mentally arranging the chief points of his situation</td>
+              <td class="meta">RMS: -22.8 dBFS<br>F0: 190.67 Hz<br>Flat: 0.0152</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="openslr/librispeech_asr" data-text="how would the papers talk about it">
+              <td><code>libri_2277-149896-0004</code><br><span class="meta">openslr/librispeech_asr · train · 1.955s</span></td>
+              <td class="transcript">How would the papers talk about it</td>
+              <td class="meta">RMS: -21.59 dBFS<br>F0: 226.26 Hz<br>Flat: 0.0133</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[whisper] do not tell the client yet, i think the staging database password leaked. [/whisper] [angry] whoever removed the rate limiter without a review needs to revert it right now. [/angry] [loud][frustrated] why is the ci pipeline failing again when every single test passed &lt;emphasis&gt;locally?!&lt;/emphasis&gt;[/frustrated][/loud]">
+              <td><code>packed_0009</code><br><span class="meta">packed_contrastive · train · 15.229s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Do not tell the client yet, I think the staging database password leaked. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> Whoever removed the rate limiter without a review needs to revert it right now. <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Why is the CI pipeline failing again when every single test passed <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>locally?!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0009.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[sad] please help me write an apology email to our early users about the outage. [/sad] [angry] whoever removed the rate limiter without a review needs to revert it right now. [/angry] [sad] monday, there&#x27;s gonna &lt;emphasis&gt;be&lt;/emphasis&gt; haze, but &lt;emphasis&gt;tuesday,&lt;/emphasis&gt; look for thunderstorms. [/sad]">
+              <td><code>packed_0018</code><br><span class="meta">packed_contrastive · train · 16.663s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Please help me write an apology email to our early users about the outage. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> Whoever removed the rate limiter without a review needs to revert it right now. <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span> <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Monday, there&#x27;s gonna <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>be<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> haze, but <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tuesday,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> look for thunderstorms. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0018.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] after a time he gave up waiting and drearily headed for the madison car [/calm] [shout][urgent] shut down the payment gateway right now, it is double charging everyone! [/urgent][/shout] do not summarize the whole document, just extract the &lt;emphasis&gt;pricing&lt;/emphasis&gt; table.">
+              <td><code>packed_0006</code><br><span class="meta">packed_contrastive · train · 13.43s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> After a time he gave up waiting and drearily headed for the madison car <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Shut down the payment gateway right now, it is double charging everyone! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span> Do not summarize the whole document, just extract the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>pricing<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> table.</td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0006.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[whisper] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in victorville, it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures between forty six and fifty six. [/whisper] [urgent] fast, convert this curl request into a python script before the token expires! [/urgent]">
+              <td><code>packed_0019</code><br><span class="meta">packed_contrastive · train · 14.795s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in Victorville, it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures between forty six and fifty six. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Fast, convert this curl request into a Python script before the token expires! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0019.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="he would get one to day it would probably be on his desk when he got back he would look for it at once [shout][urgent] abort the build right now, the api keys are in the commit! [/urgent][/shout]">
+              <td><code>packed_0001</code><br><span class="meta">packed_contrastive · train · 10.354s</span></td>
+              <td class="transcript">He would get one to day it would probably be on his desk when he got back he would look for it at once <span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Abort the build right now, the API keys are in the commit! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] monday, there&#x27;s gonna be haze, but *tuesday*, look for thunderstorms. [/calm] [loud][urgent] we have a demo in &lt;emphasis&gt;five&lt;/emphasis&gt; minutes and the login button stopped responding, help me debug fast! [/urgent][/loud]">
+              <td><code>packed_0004</code><br><span class="meta">packed_contrastive · train · 10.178s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Monday, there&#x27;s gonna be haze, but *Tuesday*, look for thunderstorms. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> We have a demo in <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>five<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> minutes and the login button stopped responding, help me debug fast! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="generate a regular expression that validates semantic version strings. [urgent] quick, production latency just jumped to &lt;emphasis&gt;twelve&lt;/emphasis&gt; seconds, give me the top three checks! [/urgent]">
+              <td><code>packed_0008</code><br><span class="meta">packed_contrastive · train · 9.726s</span></td>
+              <td class="transcript">Generate a regular expression that validates semantic version strings. <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Quick, production latency just jumped to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>twelve<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> seconds, give me the top three checks! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0008.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] no rush on this one, just refactor the billing module cleanly when you have time. [/calm] [frustrated] why are you beating up my jukebox? [/frustrated]">
+              <td><code>packed_0011</code><br><span class="meta">packed_contrastive · train · 9.269s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> No rush on this one, just refactor the billing module cleanly when you have time. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Why are you beating up my jukebox? <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0011.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed [excited] &lt;laugh&gt; go &lt;emphasis&gt;to&lt;/emphasis&gt; hell! [/excited]">
+              <td><code>packed_0007</code><br><span class="meta">packed_contrastive · train · 10.022s</span></td>
+              <td class="transcript">For some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> &lt;laugh&gt; Go <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hell! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0007.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] explain how lora rank affects memory usage in plain, simple language. [/calm] [excited] monday, there&#x27;s gonna be haze, but tuesday, look for &lt;emphasis&gt;thunderstorms.&lt;/emphasis&gt;[/excited]">
+              <td><code>packed_0016</code><br><span class="meta">packed_contrastive · train · 12.123s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Explain how LoRA rank affects memory usage in plain, simple language. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Monday, there&#x27;s gonna be haze, but Tuesday, look for <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>thunderstorms.<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0016.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[whisper] monday, there&#x27;s gonna be haze, but tuesday, look for thunderstorms. [/whisper] [excited] i have to stop you. [/excited]">
+              <td><code>packed_0005</code><br><span class="meta">packed_contrastive · train · 9.99s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Monday, there&#x27;s gonna be haze, but Tuesday, look for thunderstorms. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> I have to stop you. <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="i want to delete the &lt;emphasis&gt;cache,&lt;/emphasis&gt; not the database. [loud][excited] ship it! write up a punchy launch announcement for hacker news! [/excited][/loud] [excited] why are you beating up my jukebox? [/excited]">
+              <td><code>packed_0021</code><br><span class="meta">packed_contrastive · train · 11.143s</span></td>
+              <td class="transcript">I want to delete the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>cache,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> not the database. <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Ship it! Write up a punchy launch announcement for Hacker News! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Why are you beating up my jukebox? <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0021.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] let us pause, review the architecture diagram, and simplify the retry logic. [/calm] [frustrated] no, that is not what i asked, stop rewriting the whole file and &lt;emphasis&gt;only&lt;/emphasis&gt; patch the parser. [/frustrated] [whisper] quick note to self, draft a counter offer before tomorrow morning. [/whisper]">
+              <td><code>packed_0012</code><br><span class="meta">packed_contrastive · train · 17.706s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Let us pause, review the architecture diagram, and simplify the retry logic. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> No, that is not what I asked, stop rewriting the whole file and <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>only<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> patch the parser. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span> <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Quick note to self, draft a counter offer before tomorrow morning. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0012.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[sad] i have to stop you. [/sad] [frustrated] no, that is not what i asked, stop rewriting the whole file and &lt;emphasis&gt;only&lt;/emphasis&gt; patch the parser. [/frustrated] [calm] i told you to check the deployment logs before pushing another hotfix. [/calm]">
+              <td><code>packed_0000</code><br><span class="meta">packed_contrastive · train · 13.895s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> I have to stop you. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> No, that is not what I asked, stop rewriting the whole file and <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>only<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> patch the parser. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span> <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> I told you to check the deployment logs before pushing another hotfix. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0000.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="help me organize my grocery list into produce, dairy, and pantry sections. [urgent] quick, production latency just jumped to &lt;emphasis&gt;twelve&lt;/emphasis&gt; seconds, give me the top three checks! [/urgent]">
+              <td><code>packed_0014</code><br><span class="meta">packed_contrastive · train · 10.315s</span></td>
+              <td class="transcript">Help me organize my grocery list into produce, dairy, and pantry sections. <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Quick, production latency just jumped to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>twelve<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> seconds, give me the top three checks! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0014.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[whisper] monday, there&#x27;s gonna be haze, but tuesday, look for thunderstorms. [/whisper] [loud][frustrated] why is the ci pipeline failing again when every single test passed &lt;emphasis&gt;locally?!&lt;/emphasis&gt;[/frustrated][/loud]">
+              <td><code>packed_0023</code><br><span class="meta">packed_contrastive · train · 11.455s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Monday, there&#x27;s gonna be haze, but Tuesday, look for thunderstorms. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Why is the CI pipeline failing again when every single test passed <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>locally?!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0023.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="he would get one to day it would probably be on his desk when he got back he would look for it at once [loud][urgent] we have a demo in &lt;emphasis&gt;five&lt;/emphasis&gt; minutes and the login button stopped responding, help me debug fast! [/urgent][/loud] [loud][angry] this is completely unacceptable, the checkout flow has been broken for &lt;emphasis&gt;two&lt;/emphasis&gt; hours! [/angry][/loud]">
+              <td><code>packed_0015</code><br><span class="meta">packed_contrastive · train · 16.874s</span></td>
+              <td class="transcript">He would get one to day it would probably be on his desk when he got back he would look for it at once <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> We have a demo in <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>five<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> minutes and the login button stopped responding, help me debug fast! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> This is completely unacceptable, the checkout flow has been broken for <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>two<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hours! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0015.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[sad] we lost six hours of training checkpoints because the spot instance terminated. [/sad] [urgent] hurry, draft an incident status update while i restart the redis cluster! [/urgent]">
+              <td><code>packed_0020</code><br><span class="meta">packed_contrastive · train · 10.631s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> We lost six hours of training checkpoints because the spot instance terminated. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Hurry, draft an incident status update while I restart the Redis cluster! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0020.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[sad] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in &lt;emphasis&gt;victorville,&lt;/emphasis&gt; it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures between forty six and fifty six. [/sad] [frustrated] i have pasted this exact typescript error &lt;emphasis&gt;four&lt;/emphasis&gt; times and it is still broken. [/frustrated]">
+              <td><code>packed_0002</code><br><span class="meta">packed_contrastive · train · 12.631s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Victorville,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures between forty six and fifty six. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> I have pasted this exact TypeScript error <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>four<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> times and it is still broken. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="packed_contrastive" data-text="[calm] no rush on this one, just refactor the billing module cleanly when you have time. [/calm] [excited] &lt;laugh&gt; i have &lt;emphasis&gt;to&lt;/emphasis&gt; stop you. &lt;laugh&gt; [/excited]">
+              <td><code>packed_0010</code><br><span class="meta">packed_contrastive · train · 9.848s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> No rush on this one, just refactor the billing module cleanly when you have time. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> &lt;laugh&gt; I have <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> stop you. &lt;laugh&gt; <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0010.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_contrastive" data-text="wait a second, let me double check the invoice, [loud][urgent] oh no, they billed us &lt;emphasis&gt;ten&lt;/emphasis&gt; thousand dollars by mistake! [/urgent][/loud]">
+              <td><code>syn_contrast_05</code><br><span class="meta">synthetic_contrastive · train · 6.296s</span></td>
+              <td class="transcript">Wait a second, let me double check the invoice, <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> oh no, they billed us <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>ten<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> thousand dollars by mistake! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -18.4 dBFS<br>F0: 136.39 Hz<br>Flat: 0.0744</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_contrastive" data-text="[whisper] hey, come closer so nobody hears this, [/whisper] [loud][excited] we actually just &lt;emphasis&gt;won&lt;/emphasis&gt; the enterprise contract! [/excited][/loud]">
+              <td><code>syn_contrast_02</code><br><span class="meta">synthetic_contrastive · train · 7.184s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Hey, come closer so nobody hears this, <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> we actually just <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>won<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> the enterprise contract! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -18.68 dBFS<br>F0: 198.64 Hz<br>Flat: 0.111</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_contrastive" data-text="[calm] everything looked totally fine five minutes ago, [/calm] [shout][urgent] &lt;emphasis&gt;stop&lt;/emphasis&gt; the rollout right now, error rates just hit forty percent! [/urgent][/shout]">
+              <td><code>syn_contrast_03</code><br><span class="meta">synthetic_contrastive · train · 8.144s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Everything looked totally fine five minutes ago, <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>stop<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> the rollout right now, error rates just hit forty percent! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -13.67 dBFS<br>F0: 117.12 Hz<br>Flat: 0.1017</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_contrastive" data-text="[calm] i told you to check the deployment logs, [/calm] [loud][frustrated] why is the webhook &lt;emphasis&gt;still&lt;/emphasis&gt; failing?! [/frustrated][/loud]">
+              <td><code>syn_contrast_01</code><br><span class="meta">synthetic_contrastive · train · 6.08s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> I told you to check the deployment logs, <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> why is the webhook <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>still<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> failing?! <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -18.55 dBFS<br>F0: 179.14 Hz<br>Flat: 0.1156</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="use &lt;emphasis&gt;this&lt;/emphasis&gt; endpoint for billing queries, never the legacy route.">
+              <td><code>syn_emph_05</code><br><span class="meta">synthetic_edge_tts · train · 4.392s</span></td>
+              <td class="transcript">Use <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>this<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> endpoint for billing queries, never the legacy route.</td>
+              <td class="meta">RMS: -23.06 dBFS<br>F0: 175.36 Hz<br>Flat: 0.051</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="what is the time complexity of merging k sorted linked lists using a min heap?">
+              <td><code>syn_neut_14</code><br><span class="meta">synthetic_edge_tts · train · 4.512s</span></td>
+              <td class="transcript">What is the time complexity of merging k sorted linked lists using a min heap?</td>
+              <td class="meta">RMS: -23.32 dBFS<br>F0: 112.4 Hz<br>Flat: 0.1312</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_14.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="add docstrings and type annotations to the audio loader module.">
+              <td><code>syn_neut_08</code><br><span class="meta">synthetic_edge_tts · train · 3.816s</span></td>
+              <td class="transcript">Add docstrings and type annotations to the audio loader module.</td>
+              <td class="meta">RMS: -23.41 dBFS<br>F0: 110.87 Hz<br>Flat: 0.1157</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_08.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="list five practical unit tests for a rate limiting middleware in fastapi.">
+              <td><code>syn_neut_06</code><br><span class="meta">synthetic_edge_tts · train · 5.424s</span></td>
+              <td class="transcript">List five practical unit tests for a rate limiting middleware in FastAPI.</td>
+              <td class="meta">RMS: -23.15 dBFS<br>F0: 108.41 Hz<br>Flat: 0.1564</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_06.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="explain how ctranslate2 int8 quantization speeds up whisper decoding on cpu.">
+              <td><code>syn_neut_07</code><br><span class="meta">synthetic_edge_tts · train · 6.84s</span></td>
+              <td class="transcript">Explain how CTranslate2 int8 quantization speeds up Whisper decoding on CPU.</td>
+              <td class="meta">RMS: -23.07 dBFS<br>F0: 242.21 Hz<br>Flat: 0.0963</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_07.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="help me organize my grocery list into produce, dairy, and pantry sections.">
+              <td><code>syn_neut_11</code><br><span class="meta">synthetic_edge_tts · train · 5.52s</span></td>
+              <td class="transcript">Help me organize my grocery list into produce, dairy, and pantry sections.</td>
+              <td class="meta">RMS: -23.2 dBFS<br>F0: 177.8 Hz<br>Flat: 0.0707</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_11.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="summarize the key differences between lora and full parameter fine tuning.">
+              <td><code>syn_neut_02</code><br><span class="meta">synthetic_edge_tts · train · 4.608s</span></td>
+              <td class="transcript">Summarize the key differences between LoRA and full parameter fine tuning.</td>
+              <td class="meta">RMS: -23.18 dBFS<br>F0: 133.17 Hz<br>Flat: 0.0997</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="compare cosine learning rate schedules with linear warmup for small datasets.">
+              <td><code>syn_neut_10</code><br><span class="meta">synthetic_edge_tts · train · 5.04s</span></td>
+              <td class="transcript">Compare cosine learning rate schedules with linear warmup for small datasets.</td>
+              <td class="meta">RMS: -23.08 dBFS<br>F0: 156.44 Hz<br>Flat: 0.1002</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_10.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="generate a regular expression that validates semantic version strings.">
+              <td><code>syn_neut_09</code><br><span class="meta">synthetic_edge_tts · train · 4.896s</span></td>
+              <td class="transcript">Generate a regular expression that validates semantic version strings.</td>
+              <td class="meta">RMS: -23.05 dBFS<br>F0: 183.28 Hz<br>Flat: 0.0778</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_09.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="translate these three release notes into clean, idiomatic spanish.">
+              <td><code>syn_neut_12</code><br><span class="meta">synthetic_edge_tts · train · 4.944s</span></td>
+              <td class="transcript">Translate these three release notes into clean, idiomatic Spanish.</td>
+              <td class="meta">RMS: -23.17 dBFS<br>F0: 124.03 Hz<br>Flat: 0.2164</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_12.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="create a markdown table comparing postgres, sqlite, and duckdb for local analytics.">
+              <td><code>syn_neut_03</code><br><span class="meta">synthetic_edge_tts · train · 6.576s</span></td>
+              <td class="transcript">Create a markdown table comparing Postgres, SQLite, and DuckDB for local analytics.</td>
+              <td class="meta">RMS: -23.22 dBFS<br>F0: 198.52 Hz<br>Flat: 0.0753</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="write a python function that parses an iso timestamp and converts it to utc.">
+              <td><code>syn_neut_01</code><br><span class="meta">synthetic_edge_tts · train · 6.024s</span></td>
+              <td class="transcript">Write a Python function that parses an ISO timestamp and converts it to UTC.</td>
+              <td class="meta">RMS: -23.12 dBFS<br>F0: 229.51 Hz<br>Flat: 0.1012</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="convert this json payload into a typed pydantic model with validation.">
+              <td><code>syn_neut_05</code><br><span class="meta">synthetic_edge_tts · train · 4.968s</span></td>
+              <td class="transcript">Convert this JSON payload into a typed Pydantic model with validation.</td>
+              <td class="meta">RMS: -23.18 dBFS<br>F0: 167.43 Hz<br>Flat: 0.059</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="edit the &lt;emphasis&gt;production&lt;/emphasis&gt; config file, not the staging one.">
+              <td><code>syn_emph_01</code><br><span class="meta">synthetic_edge_tts · train · 4.32s</span></td>
+              <td class="transcript">Edit the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>production<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> config file, not the staging one.</td>
+              <td class="meta">RMS: -23.22 dBFS<br>F0: 201.25 Hz<br>Flat: 0.0766</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="do not summarize the whole document, just extract the &lt;emphasis&gt;pricing&lt;/emphasis&gt; table.">
+              <td><code>syn_emph_06</code><br><span class="meta">synthetic_edge_tts · train · 4.8s</span></td>
+              <td class="transcript">Do not summarize the whole document, just extract the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>pricing<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> table.</td>
+              <td class="meta">RMS: -23.24 dBFS<br>F0: 111.08 Hz<br>Flat: 0.1587</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_06.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="i want to delete the &lt;emphasis&gt;cache,&lt;/emphasis&gt; not the database.">
+              <td><code>syn_emph_02</code><br><span class="meta">synthetic_edge_tts · train · 2.976s</span></td>
+              <td class="transcript">I want to delete the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>cache,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> not the database.</td>
+              <td class="meta">RMS: -23.17 dBFS<br>F0: 115.44 Hz<br>Flat: 0.1125</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[angry] whoever removed the rate limiter without a review needs to revert it right now. [/angry]">
+              <td><code>syn_ang_03</code><br><span class="meta">synthetic_edge_tts · train · 4.488s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> Whoever removed the rate limiter without a review needs to revert it right now. <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span></td>
+              <td class="meta">RMS: -20.59 dBFS<br>F0: 124.32 Hz<br>Flat: 0.0848</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_ang_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[excited] oh awesome, the lora adapter finally converged and the validation loss dropped by &lt;emphasis&gt;half!&lt;/emphasis&gt;[/excited]">
+              <td><code>syn_exc_01</code><br><span class="meta">synthetic_edge_tts · train · 5.424s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Oh awesome, the LoRA adapter finally converged and the validation loss dropped by <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>half!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -20.94 dBFS<br>F0: 192.18 Hz<br>Flat: 0.0516</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_exc_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[frustrated] i have pasted this exact typescript error &lt;emphasis&gt;four&lt;/emphasis&gt; times and it is still broken. [/frustrated]">
+              <td><code>syn_frust_02</code><br><span class="meta">synthetic_edge_tts · train · 4.992s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> I have pasted this exact TypeScript error <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>four<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> times and it is still broken. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -20.82 dBFS<br>F0: 178.86 Hz<br>Flat: 0.0734</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[frustrated] no, that is not what i asked, stop rewriting the whole file and &lt;emphasis&gt;only&lt;/emphasis&gt; patch the parser. [/frustrated]">
+              <td><code>syn_frust_06</code><br><span class="meta">synthetic_edge_tts · train · 5.784s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> No, that is not what I asked, stop rewriting the whole file and <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>only<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> patch the parser. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -19.69 dBFS<br>F0: 229.08 Hz<br>Flat: 0.0563</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_06.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[sad] please help me write an apology email to our early users about the outage. [/sad]">
+              <td><code>syn_sad_04</code><br><span class="meta">synthetic_edge_tts · train · 5.664s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Please help me write an apology email to our early users about the outage. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -27.5 dBFS<br>F0: 106.71 Hz<br>Flat: 0.243</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_sad_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[sad] well, the startup shut down today, help me draft a goodbye note to the team. [/sad]">
+              <td><code>syn_sad_01</code><br><span class="meta">synthetic_edge_tts · train · 6.264s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Well, the startup shut down today, help me draft a goodbye note to the team. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -27.17 dBFS<br>F0: 191.69 Hz<br>Flat: 0.0872</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_sad_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[sad] nothing i tried today worked, maybe we should just shelve this feature for now. [/sad]">
+              <td><code>syn_sad_05</code><br><span class="meta">synthetic_edge_tts · train · 6.288s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Nothing I tried today worked, maybe we should just shelve this feature for now. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -28.65 dBFS<br>F0: 217.64 Hz<br>Flat: 0.1119</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_sad_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[urgent] quick, production latency just jumped to &lt;emphasis&gt;twelve&lt;/emphasis&gt; seconds, give me the top three checks! [/urgent]">
+              <td><code>syn_urg_01</code><br><span class="meta">synthetic_edge_tts · train · 4.32s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Quick, production latency just jumped to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>twelve<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> seconds, give me the top three checks! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: -20.49 dBFS<br>F0: 131.28 Hz<br>Flat: 0.1193</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_urg_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[calm] take a breath and walk me through the stack trace step by step. [/calm]">
+              <td><code>syn_calm_01</code><br><span class="meta">synthetic_edge_tts · train · 3.552s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Take a breath and walk me through the stack trace step by step. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: -25.39 dBFS<br>F0: 121.5 Hz<br>Flat: 0.0941</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_calm_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[calm] i told you to check the deployment logs before pushing another hotfix. [/calm]">
+              <td><code>syn_calm_04</code><br><span class="meta">synthetic_edge_tts · train · 4.992s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> I told you to check the deployment logs before pushing another hotfix. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: -25.56 dBFS<br>F0: 167.35 Hz<br>Flat: 0.0582</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_calm_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[calm] explain how lora rank affects memory usage in plain, simple language. [/calm]">
+              <td><code>syn_calm_05</code><br><span class="meta">synthetic_edge_tts · train · 5.952s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Explain how LoRA rank affects memory usage in plain, simple language. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: -25.32 dBFS<br>F0: 109.07 Hz<br>Flat: 0.1865</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_calm_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud] hey, turn off the auto scaler right now before the bill spikes! [/loud]">
+              <td><code>syn_loud_01</code><br><span class="meta">synthetic_edge_tts · train · 4.536s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Hey, turn off the auto scaler right now before the bill spikes! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.67 dBFS<br>F0: 280.03 Hz<br>Flat: 0.0419</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_loud_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud] check the kubernetes pod logs on cluster west right now! [/loud]">
+              <td><code>syn_loud_03</code><br><span class="meta">synthetic_edge_tts · train · 3.864s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Check the Kubernetes pod logs on cluster west right now! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.46 dBFS<br>F0: 229.23 Hz<br>Flat: 0.0456</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_loud_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud] do not touch the &lt;emphasis&gt;primary&lt;/emphasis&gt; database without taking a snapshot first! [/loud]">
+              <td><code>syn_loud_05</code><br><span class="meta">synthetic_edge_tts · train · 4.296s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Do not touch the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>primary<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> database without taking a snapshot first! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.06 dBFS<br>F0: 187.56 Hz<br>Flat: 0.0664</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_loud_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud][angry] this is completely unacceptable, the checkout flow has been broken for &lt;emphasis&gt;two&lt;/emphasis&gt; hours! [/angry][/loud]">
+              <td><code>syn_ang_01</code><br><span class="meta">synthetic_edge_tts · train · 4.704s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> This is completely unacceptable, the checkout flow has been broken for <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>two<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hours! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.57 dBFS<br>F0: 172.96 Hz<br>Flat: 0.0902</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_ang_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud][excited] yes! that new feature extractor fixed every single edge case on the first try! [/excited][/loud]">
+              <td><code>syn_exc_03</code><br><span class="meta">synthetic_edge_tts · train · 5.976s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Yes! That new feature extractor fixed every single edge case on the first try! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -17.39 dBFS<br>F0: 290.36 Hz<br>Flat: 0.0737</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_exc_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud][frustrated] come on, why does docker keep hanging on the dependency install step?! [/frustrated][/loud]">
+              <td><code>syn_frust_03</code><br><span class="meta">synthetic_edge_tts · train · 4.464s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Come on, why does Docker keep hanging on the dependency install step?! <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -14.89 dBFS<br>F0: 124.26 Hz<br>Flat: 0.1207</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[loud][urgent] we have a demo in &lt;emphasis&gt;five&lt;/emphasis&gt; minutes and the login button stopped responding, help me debug fast! [/urgent][/loud]">
+              <td><code>syn_urg_02</code><br><span class="meta">synthetic_edge_tts · train · 5.04s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> We have a demo in <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>five<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> minutes and the login button stopped responding, help me debug fast! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -15.31 dBFS<br>F0: 227.72 Hz<br>Flat: 0.0739</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_urg_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[shout][angry] why did the deployment script delete the &lt;emphasis&gt;entire&lt;/emphasis&gt; production bucket?! [/angry][/shout]">
+              <td><code>syn_shout_02</code><br><span class="meta">synthetic_edge_tts · train · 4.032s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> Why did the deployment script delete the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>entire<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> production bucket?! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -12.38 dBFS<br>F0: 283.45 Hz<br>Flat: 0.0755</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_shout_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[shout][urgent] abort the build right now, the api keys are in the commit! [/urgent][/shout]">
+              <td><code>syn_shout_05</code><br><span class="meta">synthetic_edge_tts · train · 3.6s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Abort the build right now, the API keys are in the commit! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -12.76 dBFS<br>F0: 170.89 Hz<br>Flat: 0.1054</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_shout_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[whisper] psst, look at line &lt;emphasis&gt;forty&lt;/emphasis&gt; two, that looks like a hidden backdoor. [/whisper]">
+              <td><code>syn_whisp_05</code><br><span class="meta">synthetic_edge_tts · train · 5.112s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Psst, look at line <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>forty<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> two, that looks like a hidden backdoor. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -38.13 dBFS<br>F0: 0.0 Hz<br>Flat: 0.5331</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[whisper] remind me later to cancel that expensive cloud subscription. [/whisper]">
+              <td><code>syn_whisp_06</code><br><span class="meta">synthetic_edge_tts · train · 4.944s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Remind me later to cancel that expensive cloud subscription. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -36.16 dBFS<br>F0: 0.0 Hz<br>Flat: 0.5285</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_06.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[whisper] do not tell the client yet, i think the staging database password leaked. [/whisper]">
+              <td><code>syn_whisp_02</code><br><span class="meta">synthetic_edge_tts · train · 5.616s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Do not tell the client yet, I think the staging database password leaked. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -34.75 dBFS<br>F0: 90.3 Hz<br>Flat: 0.5088</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="synthetic_edge_tts" data-text="[whisper] quick note to self, draft a counter offer before tomorrow morning. [/whisper]">
+              <td><code>syn_whisp_03</code><br><span class="meta">synthetic_edge_tts · train · 4.584s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Quick note to self, draft a counter offer before tomorrow morning. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -37.8 dBFS<br>F0: 0.0 Hz<br>Flat: 0.494</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="i have to stop you.">
+              <td><code>ex01_enunciated_00002</code><br><span class="meta">ylacombe/expresso · train · 2.876s</span></td>
+              <td class="transcript">I have to stop you.</td>
+              <td class="meta">RMS: -27.09 dBFS<br>F0: 174.02 Hz<br>Flat: 0.0494</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_enunciated_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="why are you beating up my jukebox?">
+              <td><code>ex01_enunciated_00001</code><br><span class="meta">ylacombe/expresso · train · 4.342s</span></td>
+              <td class="transcript">Why are you beating up my jukebox?</td>
+              <td class="meta">RMS: -23.42 dBFS<br>F0: 190.38 Hz<br>Flat: 0.0449</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_enunciated_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="i have to stop you.">
+              <td><code>ex01_default_00002</code><br><span class="meta">ylacombe/expresso · train · 1.52s</span></td>
+              <td class="transcript">I have to stop you.</td>
+              <td class="meta">RMS: -24.85 dBFS<br>F0: 195.62 Hz<br>Flat: 0.1135</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_default_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="go to hell!">
+              <td><code>ex01_enunciated_00005</code><br><span class="meta">ylacombe/expresso · train · 3.272s</span></td>
+              <td class="transcript">Go to hell!</td>
+              <td class="meta">RMS: -22.71 dBFS<br>F0: 197.2 Hz<br>Flat: 0.0163</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_enunciated_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="go to hell!">
+              <td><code>ex01_default_00005</code><br><span class="meta">ylacombe/expresso · train · 1.152s</span></td>
+              <td class="transcript">Go to hell!</td>
+              <td class="meta">RMS: -22.9 dBFS<br>F0: 205.29 Hz<br>Flat: 0.0709</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_default_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="why are you beating up my jukebox?">
+              <td><code>ex01_default_00001</code><br><span class="meta">ylacombe/expresso · train · 2.22s</span></td>
+              <td class="transcript">Why are you beating up my jukebox?</td>
+              <td class="meta">RMS: -26.84 dBFS<br>F0: 204.27 Hz<br>Flat: 0.0878</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_default_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="tomorrow in victorville, it&#x27;ll be mostly sunny with temperatures between forty six and *fifty* six.">
+              <td><code>ex01_default_00004</code><br><span class="meta">ylacombe/expresso · train · 6.509s</span></td>
+              <td class="transcript">Tomorrow in Victorville, it&#x27;ll be mostly sunny with temperatures between forty six and *fifty* six.</td>
+              <td class="meta">RMS: -25.5 dBFS<br>F0: 183.93 Hz<br>Flat: 0.0882</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_default_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="monday, there&#x27;s gonna be haze, but *tuesday*, look for thunderstorms.">
+              <td><code>ex01_default_00003</code><br><span class="meta">ylacombe/expresso · train · 4.782s</span></td>
+              <td class="transcript">Monday, there&#x27;s gonna be haze, but *Tuesday*, look for thunderstorms.</td>
+              <td class="meta">RMS: -25.25 dBFS<br>F0: 187.16 Hz<br>Flat: 0.1075</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_default_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] monday, there&#x27;s &lt;emphasis&gt;gonna&lt;/emphasis&gt; be haze, but for tuesday, &lt;emphasis&gt;look&lt;/emphasis&gt; for thunderstorms. &lt;laugh&gt; [/excited]">
+              <td><code>ex01_laughing_00003</code><br><span class="meta">ylacombe/expresso · train · 7.641s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Monday, there&#x27;s <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>gonna<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> be haze, but for Tuesday, <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>look<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> for thunderstorms. &lt;laugh&gt; <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -20.98 dBFS<br>F0: 232.83 Hz<br>Flat: 0.0555</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_laughing_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] monday, there&#x27;s gonna be haze, but tuesday, look for &lt;emphasis&gt;thunderstorms.&lt;/emphasis&gt;[/excited]">
+              <td><code>ex01_happy_00003</code><br><span class="meta">ylacombe/expresso · train · 5.673s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Monday, there&#x27;s gonna be haze, but Tuesday, look for <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>thunderstorms.<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -22.43 dBFS<br>F0: 181.51 Hz<br>Flat: 0.1153</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_happy_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in victorville, it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures between forty six and &lt;emphasis&gt;fifty&lt;/emphasis&gt; six. [/excited]">
+              <td><code>ex01_happy_00004</code><br><span class="meta">ylacombe/expresso · train · 7.265s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in Victorville, it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures between forty six and <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>fifty<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> six. <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -22.64 dBFS<br>F0: 166.51 Hz<br>Flat: 0.1078</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_happy_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] &lt;laugh&gt; i have &lt;emphasis&gt;to&lt;/emphasis&gt; stop you. &lt;laugh&gt; [/excited]">
+              <td><code>ex01_laughing_00002</code><br><span class="meta">ylacombe/expresso · train · 3.354s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> &lt;laugh&gt; I have <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> stop you. &lt;laugh&gt; <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -25.06 dBFS<br>F0: 166.14 Hz<br>Flat: 0.1693</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_laughing_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] i have to stop you. [/excited]">
+              <td><code>ex01_happy_00002</code><br><span class="meta">ylacombe/expresso · train · 2.471s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> I have to stop you. <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -24.05 dBFS<br>F0: 213.55 Hz<br>Flat: 0.0664</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_happy_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] &lt;laugh&gt; go &lt;emphasis&gt;to&lt;/emphasis&gt; hell! [/excited]">
+              <td><code>ex01_laughing_00005</code><br><span class="meta">ylacombe/expresso · train · 2.404s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> &lt;laugh&gt; Go <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hell! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -21.36 dBFS<br>F0: 165.09 Hz<br>Flat: 0.0197</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_laughing_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[excited] why are you beating up my jukebox? [/excited]">
+              <td><code>ex01_happy_00001</code><br><span class="meta">ylacombe/expresso · train · 2.447s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Why are you beating up my jukebox? <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -23.87 dBFS<br>F0: 192.59 Hz<br>Flat: 0.0646</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_happy_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[frustrated] tomorrow in victorville, it&#x27;ll be mostly sunny with temperatures between forty six and fifty &lt;emphasis&gt;six.&lt;/emphasis&gt;[/frustrated]">
+              <td><code>ex01_confused_00004</code><br><span class="meta">ylacombe/expresso · train · 8.936s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Tomorrow in Victorville, it&#x27;ll be mostly sunny with temperatures between forty six and fifty <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>six.<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -25.94 dBFS<br>F0: 142.37 Hz<br>Flat: 0.085</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_confused_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[frustrated] go &lt;emphasis&gt;to&lt;/emphasis&gt; hell! [/frustrated]">
+              <td><code>ex01_confused_00005</code><br><span class="meta">ylacombe/expresso · train · 2.594s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Go <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hell! <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -25.7 dBFS<br>F0: 153.77 Hz<br>Flat: 0.0712</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_confused_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[frustrated] i have to stop you. [/frustrated]">
+              <td><code>ex01_confused_00002</code><br><span class="meta">ylacombe/expresso · train · 2.288s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> I have to stop you. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -25.13 dBFS<br>F0: 137.96 Hz<br>Flat: 0.0747</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_confused_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[sad] monday, there&#x27;s gonna &lt;emphasis&gt;be&lt;/emphasis&gt; haze, but &lt;emphasis&gt;tuesday,&lt;/emphasis&gt; look for thunderstorms. [/sad]">
+              <td><code>ex01_sad_00003</code><br><span class="meta">ylacombe/expresso · train · 5.167s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Monday, there&#x27;s gonna <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>be<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> haze, but <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tuesday,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> look for thunderstorms. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -25.25 dBFS<br>F0: 166.04 Hz<br>Flat: 0.1005</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_sad_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[sad] i have to stop you. [/sad]">
+              <td><code>ex01_sad_00002</code><br><span class="meta">ylacombe/expresso · train · 1.853s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> I have to stop you. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -28.82 dBFS<br>F0: 181.92 Hz<br>Flat: 0.2331</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_sad_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[sad] go to hell! [/sad]">
+              <td><code>ex01_sad_00005</code><br><span class="meta">ylacombe/expresso · train · 1.153s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Go to hell! <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -22.23 dBFS<br>F0: 196.35 Hz<br>Flat: 0.0293</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_sad_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[loud][excited] go &lt;emphasis&gt;to&lt;/emphasis&gt; hell! [/excited][/loud]">
+              <td><code>ex01_happy_00005</code><br><span class="meta">ylacombe/expresso · train · 1.331s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Go <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>to<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> hell! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -19.01 dBFS<br>F0: 174.22 Hz<br>Flat: 0.045</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_happy_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[whisper] go to hell! [/whisper]">
+              <td><code>ex01_whisper_00005</code><br><span class="meta">ylacombe/expresso · train · 1.406s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Go to hell! <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -26.65 dBFS<br>F0: 0.0 Hz<br>Flat: 0.1217</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_whisper_00005.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[whisper] monday, there&#x27;s gonna be haze, but tuesday, look for thunderstorms. [/whisper]">
+              <td><code>ex01_whisper_00003</code><br><span class="meta">ylacombe/expresso · train · 6.971s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Monday, there&#x27;s gonna be haze, but Tuesday, look for thunderstorms. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -28.02 dBFS<br>F0: 238.54 Hz<br>Flat: 0.2086</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_whisper_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="train" data-source="ylacombe/expresso" data-text="[whisper] i have to stop you. [/whisper]">
+              <td><code>ex01_whisper_00002</code><br><span class="meta">ylacombe/expresso · train · 2.311s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> I have to stop you. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -29.16 dBFS<br>F0: 0.0 Hz<br>Flat: 0.2607</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_whisper_00002.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="openslr/librispeech_asr" data-text="at one thirty he went to rector&#x27;s for lunch and when he returned a messenger was waiting for him">
+              <td><code>libri_2277-149896-0017</code><br><span class="meta">openslr/librispeech_asr · val · 4.985s</span></td>
+              <td class="transcript">At one thirty he went to rector&#x27;s for lunch and when he returned a messenger was waiting for him</td>
+              <td class="meta">RMS: -24.0 dBFS<br>F0: 206.25 Hz<br>Flat: 0.0291</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0017.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="openslr/librispeech_asr" data-text="he would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did">
+              <td><code>libri_2277-149896-0001</code><br><span class="meta">openslr/librispeech_asr · val · 7.145s</span></td>
+              <td class="transcript">He would have to pay her the money which she would now regularly demand or there would be trouble it did not matter what he did</td>
+              <td class="meta">RMS: -22.24 dBFS<br>F0: 185.17 Hz<br>Flat: 0.0172</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="packed_contrastive" data-text="go to hell! [frustrated] tomorrow in victorville, it&#x27;ll be mostly sunny with temperatures between forty six and fifty &lt;emphasis&gt;six.&lt;/emphasis&gt;[/frustrated] [loud] make sure &lt;emphasis&gt;every&lt;/emphasis&gt; single unit test passes before opening the pull request! [/loud]">
+              <td><code>packed_0003</code><br><span class="meta">packed_contrastive · val · 17.801s</span></td>
+              <td class="transcript">Go to hell! <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Tomorrow in Victorville, it&#x27;ll be mostly sunny with temperatures between forty six and fifty <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>six.<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Make sure <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>every<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> single unit test passes before opening the pull request! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="packed_contrastive" data-text="[whisper] go to hell! [/whisper] [excited] oh awesome, the lora adapter finally converged and the validation loss dropped by &lt;emphasis&gt;half!&lt;/emphasis&gt;[/excited]">
+              <td><code>packed_0013</code><br><span class="meta">packed_contrastive · val · 7.277s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Go to hell! <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Oh awesome, the LoRA adapter finally converged and the validation loss dropped by <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>half!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0013.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_contrastive" data-text="[sad] i thought we had fixed the memory leak yesterday, [/sad] [excited] oh wait, it was just a stale container, the new build is rock solid! [/excited]">
+              <td><code>syn_contrast_06</code><br><span class="meta">synthetic_contrastive · val · 8.456s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> I thought we had fixed the memory leak yesterday, <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> oh wait, it was just a stale container, the new build is rock solid! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -22.18 dBFS<br>F0: 213.59 Hz<br>Flat: 0.079</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_06.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="give me a short checklist for deploying a static site to cloudflare pages.">
+              <td><code>syn_neut_13</code><br><span class="meta">synthetic_edge_tts · val · 5.4s</span></td>
+              <td class="transcript">Give me a short checklist for deploying a static site to Cloudflare Pages.</td>
+              <td class="meta">RMS: -23.28 dBFS<br>F0: 229.74 Hz<br>Flat: 0.0822</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_13.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="draft a concise weekly status update for the engineering leadership team.">
+              <td><code>syn_neut_04</code><br><span class="meta">synthetic_edge_tts · val · 4.848s</span></td>
+              <td class="transcript">Draft a concise weekly status update for the engineering leadership team.</td>
+              <td class="meta">RMS: -23.01 dBFS<br>F0: 161.0 Hz<br>Flat: 0.1478</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_neut_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[excited] i cannot believe this actually works offline on a laptop gpu! [/excited]">
+              <td><code>syn_exc_04</code><br><span class="meta">synthetic_edge_tts · val · 3.72s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> I cannot believe this actually works offline on a laptop GPU! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -20.11 dBFS<br>F0: 129.32 Hz<br>Flat: 0.0786</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_exc_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[frustrated] honestly, this authentication library makes zero sense, just show me a minimal working example. [/frustrated]">
+              <td><code>syn_frust_04</code><br><span class="meta">synthetic_edge_tts · val · 6.792s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Honestly, this authentication library makes zero sense, just show me a minimal working example. <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -20.7 dBFS<br>F0: 229.32 Hz<br>Flat: 0.0841</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[sad] we lost six hours of training checkpoints because the spot instance terminated. [/sad]">
+              <td><code>syn_sad_02</code><br><span class="meta">synthetic_edge_tts · val · 5.928s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> We lost six hours of training checkpoints because the spot instance terminated. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -28.28 dBFS<br>F0: 150.65 Hz<br>Flat: 0.1739</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_sad_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[urgent] fast, convert this curl request into a python script before the token expires! [/urgent]">
+              <td><code>syn_urg_05</code><br><span class="meta">synthetic_edge_tts · val · 4.944s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Fast, convert this curl request into a Python script before the token expires! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: -20.16 dBFS<br>F0: 117.77 Hz<br>Flat: 0.1071</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_urg_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[calm] let us pause, review the architecture diagram, and simplify the retry logic. [/calm]">
+              <td><code>syn_calm_03</code><br><span class="meta">synthetic_edge_tts · val · 6.072s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> Let us pause, review the architecture diagram, and simplify the retry logic. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: -26.23 dBFS<br>F0: 149.43 Hz<br>Flat: 0.1373</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_calm_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[loud] listen carefully, we need to &lt;emphasis&gt;roll&lt;/emphasis&gt; back release version three point two! [/loud]">
+              <td><code>syn_loud_02</code><br><span class="meta">synthetic_edge_tts · val · 3.696s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Listen carefully, we need to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>roll<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> back release version three point two! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -15.86 dBFS<br>F0: 124.06 Hz<br>Flat: 0.0969</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_loud_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[loud][angry] stop apologizing and give me the exact sql command to recover the table! [/angry][/loud]">
+              <td><code>syn_ang_04</code><br><span class="meta">synthetic_edge_tts · val · 5.136s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> Stop apologizing and give me the exact SQL command to recover the table! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -17.16 dBFS<br>F0: 255.56 Hz<br>Flat: 0.0354</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_ang_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[shout][urgent] &lt;emphasis&gt;stop&lt;/emphasis&gt; the migration immediately, you are dropping the live users table! [/urgent][/shout]">
+              <td><code>syn_shout_01</code><br><span class="meta">synthetic_edge_tts · val · 4.272s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Stop<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> the migration immediately, you are dropping the live users table! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -12.58 dBFS<br>F0: 124.2 Hz<br>Flat: 0.1384</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_shout_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="synthetic_edge_tts" data-text="[whisper] hey, keep this quiet, what if we rewrite the parser in rust over the weekend? [/whisper]">
+              <td><code>syn_whisp_01</code><br><span class="meta">synthetic_edge_tts · val · 5.184s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Hey, keep this quiet, what if we rewrite the parser in Rust over the weekend? <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -38.78 dBFS<br>F0: 0.0 Hz<br>Flat: 0.5317</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="ylacombe/expresso" data-text="monday, there&#x27;s gonna be haze, but &lt;emphasis&gt;tuesday,&lt;/emphasis&gt; look for thunderstorms.">
+              <td><code>ex01_enunciated_00003</code><br><span class="meta">ylacombe/expresso · val · 8.518s</span></td>
+              <td class="transcript">Monday, there&#x27;s gonna be haze, but <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tuesday,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> look for thunderstorms.</td>
+              <td class="meta">RMS: -25.96 dBFS<br>F0: 168.56 Hz<br>Flat: 0.0655</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_enunciated_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="ylacombe/expresso" data-text="[excited] &lt;laugh&gt; why are you beating &lt;emphasis&gt;up my&lt;/emphasis&gt; jukebox? [/excited]">
+              <td><code>ex01_laughing_00001</code><br><span class="meta">ylacombe/expresso · val · 5.287s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> &lt;laugh&gt; Why are you beating <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>up my<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> jukebox? <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -21.52 dBFS<br>F0: 312.17 Hz<br>Flat: 0.0459</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_laughing_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="ylacombe/expresso" data-text="[frustrated] why are you beating up my jukebox? [/frustrated]">
+              <td><code>ex01_confused_00001</code><br><span class="meta">ylacombe/expresso · val · 2.748s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Why are you beating up my jukebox? <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -22.58 dBFS<br>F0: 203.56 Hz<br>Flat: 0.0462</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_confused_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="ylacombe/expresso" data-text="[sad] why are you beating up my jukebox? [/sad]">
+              <td><code>ex01_sad_00001</code><br><span class="meta">ylacombe/expresso · val · 2.854s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Why are you beating up my jukebox? <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -25.47 dBFS<br>F0: 190.12 Hz<br>Flat: 0.053</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_sad_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="val" data-source="ylacombe/expresso" data-text="[whisper] why are you beating up my &lt;emphasis&gt;jukebox?&lt;/emphasis&gt;[/whisper]">
+              <td><code>ex01_whisper_00001</code><br><span class="meta">ylacombe/expresso · val · 3.648s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> Why are you beating up my <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>jukebox?<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -26.2 dBFS<br>F0: 0.0 Hz<br>Flat: 0.1087</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_whisper_00001.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="openslr/librispeech_asr" data-text="he would get one to day it would probably be on his desk when he got back he would look for it at once">
+              <td><code>libri_2277-149896-0013</code><br><span class="meta">openslr/librispeech_asr · test · 6.09s</span></td>
+              <td class="transcript">He would get one to day it would probably be on his desk when he got back he would look for it at once</td>
+              <td class="meta">RMS: -23.91 dBFS<br>F0: 188.97 Hz<br>Flat: 0.028</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0013.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="openslr/librispeech_asr" data-text="for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed">
+              <td><code>libri_2277-149896-0008</code><br><span class="meta">openslr/librispeech_asr · test · 6.94s</span></td>
+              <td class="transcript">For some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed</td>
+              <td class="meta">RMS: -24.58 dBFS<br>F0: 190.27 Hz<br>Flat: 0.0239</td>
+              <td><audio controls preload="none" src="../data/processed/audio/librispeech/libri_2277-149896-0008.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="packed_contrastive" data-text="[calm] she had not been able to get away this morning [/calm] [frustrated] ugh, why is this webhook &lt;emphasis&gt;still&lt;/emphasis&gt; returning a five hundred error after three fixes? [/frustrated]">
+              <td><code>packed_0022</code><br><span class="meta">packed_contrastive · test · 8.171s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> She had not been able to get away this morning <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Ugh, why is this webhook <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>still<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> returning a five hundred error after three fixes? <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0022.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="packed_contrastive" data-text="[sad] monday, there&#x27;s gonna &lt;emphasis&gt;be&lt;/emphasis&gt; haze, but &lt;emphasis&gt;tuesday,&lt;/emphasis&gt; look for thunderstorms. [/sad] [excited] oh awesome, the lora adapter finally converged and the validation loss dropped by &lt;emphasis&gt;half!&lt;/emphasis&gt;[/excited]">
+              <td><code>packed_0017</code><br><span class="meta">packed_contrastive · test · 11.137s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> Monday, there&#x27;s gonna <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>be<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> haze, but <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tuesday,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> look for thunderstorms. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span> <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Oh awesome, the LoRA adapter finally converged and the validation loss dropped by <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>half!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: — dBFS<br>F0: — Hz<br>Flat: —</td>
+              <td><audio controls preload="none" src="../data/processed/audio/packed/packed_0017.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_contrastive" data-text="[calm] i tried to stay patient through three broken builds, [/calm] [loud][angry] &lt;emphasis&gt;fix&lt;/emphasis&gt; the broken migration before touching anything else! [/angry][/loud]">
+              <td><code>syn_contrast_04</code><br><span class="meta">synthetic_contrastive · test · 8.312s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> I tried to stay patient through three broken builds, <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span> <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>fix<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> the broken migration before touching anything else! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -19.53 dBFS<br>F0: 240.3 Hz<br>Flat: 0.0566</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_contrast_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="send this report to &lt;emphasis&gt;sarah&lt;/emphasis&gt; today, and copy marcus tomorrow.">
+              <td><code>syn_emph_03</code><br><span class="meta">synthetic_edge_tts · test · 4.512s</span></td>
+              <td class="transcript">Send this report to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Sarah<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> today, and copy Marcus tomorrow.</td>
+              <td class="meta">RMS: -23.19 dBFS<br>F0: 208.34 Hz<br>Flat: 0.0418</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="keep the existing function signature, &lt;emphasis&gt;only&lt;/emphasis&gt; change the internal loop.">
+              <td><code>syn_emph_04</code><br><span class="meta">synthetic_edge_tts · test · 4.704s</span></td>
+              <td class="transcript">Keep the existing function signature, <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>only<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> change the internal loop.</td>
+              <td class="meta">RMS: -23.1 dBFS<br>F0: 165.67 Hz<br>Flat: 0.1495</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_emph_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[angry] i am sick of this silent failure swallowing every exception in production. [/angry]">
+              <td><code>syn_ang_05</code><br><span class="meta">synthetic_edge_tts · test · 3.84s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> I am sick of this silent failure swallowing every exception in production. <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span></td>
+              <td class="meta">RMS: -20.02 dBFS<br>F0: 125.86 Hz<br>Flat: 0.0941</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_ang_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[excited] whoa, the latency just went from two seconds down to &lt;emphasis&gt;eighty&lt;/emphasis&gt; milliseconds! [/excited]">
+              <td><code>syn_exc_02</code><br><span class="meta">synthetic_edge_tts · test · 4.44s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Whoa, the latency just went from two seconds down to <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>eighty<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> milliseconds! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -20.5 dBFS<br>F0: 123.33 Hz<br>Flat: 0.135</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_exc_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[frustrated] ugh, why is this webhook &lt;emphasis&gt;still&lt;/emphasis&gt; returning a five hundred error after three fixes? [/frustrated]">
+              <td><code>syn_frust_01</code><br><span class="meta">synthetic_edge_tts · test · 5.088s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Ugh, why is this webhook <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>still<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> returning a five hundred error after three fixes? <span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -19.97 dBFS<br>F0: 165.69 Hz<br>Flat: 0.0994</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_01.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[sad] i really thought that experiment was going to work, i feel completely burned out. [/sad]">
+              <td><code>syn_sad_03</code><br><span class="meta">synthetic_edge_tts · test · 6.072s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> I really thought that experiment was going to work, I feel completely burned out. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -26.18 dBFS<br>F0: 164.35 Hz<br>Flat: 0.0508</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_sad_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[urgent] hurry, draft an incident status update while i restart the redis cluster! [/urgent]">
+              <td><code>syn_urg_03</code><br><span class="meta">synthetic_edge_tts · test · 4.056s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Hurry, draft an incident status update while I restart the Redis cluster! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span></td>
+              <td class="meta">RMS: -21.03 dBFS<br>F0: 174.89 Hz<br>Flat: 0.1144</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_urg_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[calm] no rush on this one, just refactor the billing module cleanly when you have time. [/calm]">
+              <td><code>syn_calm_02</code><br><span class="meta">synthetic_edge_tts · test · 6.072s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[calm]</span> No rush on this one, just refactor the billing module cleanly when you have time. <span class="tag-pill" style="background:#0ea5e922;color:#0ea5e9;border:1px solid #0ea5e955">[/calm]</span></td>
+              <td class="meta">RMS: -26.23 dBFS<br>F0: 174.68 Hz<br>Flat: 0.0905</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_calm_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[loud] make sure &lt;emphasis&gt;every&lt;/emphasis&gt; single unit test passes before opening the pull request! [/loud]">
+              <td><code>syn_loud_04</code><br><span class="meta">synthetic_edge_tts · test · 4.632s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span> Make sure <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>every<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> single unit test passes before opening the pull request! <span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -15.02 dBFS<br>F0: 171.34 Hz<br>Flat: 0.0996</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_loud_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[loud][angry] i explicitly said do not mock the tests, fix the &lt;emphasis&gt;actual&lt;/emphasis&gt; underlying bug! [/angry][/loud]">
+              <td><code>syn_ang_02</code><br><span class="meta">synthetic_edge_tts · test · 4.92s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> I explicitly said do not mock the tests, fix the <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>actual<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> underlying bug! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.03 dBFS<br>F0: 187.18 Hz<br>Flat: 0.0583</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_ang_02.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[loud][excited] ship it! write up a punchy launch announcement for hacker news! [/excited][/loud]">
+              <td><code>syn_exc_05</code><br><span class="meta">synthetic_edge_tts · test · 4.584s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> Ship it! Write up a punchy launch announcement for Hacker News! <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.04 dBFS<br>F0: 231.79 Hz<br>Flat: 0.0779</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_exc_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[loud][frustrated] why is the ci pipeline failing again when every single test passed &lt;emphasis&gt;locally?!&lt;/emphasis&gt;[/frustrated][/loud]">
+              <td><code>syn_frust_05</code><br><span class="meta">synthetic_edge_tts · test · 4.08s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> Why is the CI pipeline failing again when every single test passed <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>locally?!<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -16.91 dBFS<br>F0: 131.94 Hz<br>Flat: 0.0582</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_frust_05.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[loud][urgent] immediate priority, rotate all exposed webhook secrets and verify the audit log! [/urgent][/loud]">
+              <td><code>syn_urg_04</code><br><span class="meta">synthetic_edge_tts · test · 4.848s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[loud]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Immediate priority, rotate all exposed webhook secrets and verify the audit log! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55">[/loud]</span></td>
+              <td class="meta">RMS: -15.4 dBFS<br>F0: 194.32 Hz<br>Flat: 0.0413</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_urg_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[shout][angry] i literally just told you &lt;emphasis&gt;not&lt;/emphasis&gt; to force push to main! [/angry][/shout]">
+              <td><code>syn_shout_04</code><br><span class="meta">synthetic_edge_tts · test · 3.24s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[angry]</span> I literally just told you <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>not<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> to force push to main! <span class="tag-pill" style="background:#dc262622;color:#dc2626;border:1px solid #dc262655">[/angry]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -11.81 dBFS<br>F0: 219.63 Hz<br>Flat: 0.0794</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_shout_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[shout][urgent] shut down the payment gateway right now, it is double charging everyone! [/urgent][/shout]">
+              <td><code>syn_shout_03</code><br><span class="meta">synthetic_edge_tts · test · 3.336s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[shout]</span><span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[urgent]</span> Shut down the payment gateway right now, it is double charging everyone! <span class="tag-pill" style="background:#e11d4822;color:#e11d48;border:1px solid #e11d4855">[/urgent]</span><span class="tag-pill" style="background:#ef444422;color:#ef4444;border:1px solid #ef444455">[/shout]</span></td>
+              <td class="meta">RMS: -12.14 dBFS<br>F0: 129.38 Hz<br>Flat: 0.0948</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_shout_03.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="synthetic_edge_tts" data-text="[whisper] i am sitting in an open office, just summarize this confidential contract quietly. [/whisper]">
+              <td><code>syn_whisp_04</code><br><span class="meta">synthetic_edge_tts · test · 5.904s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> I am sitting in an open office, just summarize this confidential contract quietly. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -36.27 dBFS<br>F0: 0.0 Hz<br>Flat: 0.465</td>
+              <td><audio controls preload="none" src="../data/processed/audio/synthetic/syn_whisp_04.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="ylacombe/expresso" data-text="tomorrow in victorville, it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures &lt;emphasis&gt;between&lt;/emphasis&gt; forty six and fifty six.">
+              <td><code>ex01_enunciated_00004</code><br><span class="meta">ylacombe/expresso · test · 10.302s</span></td>
+              <td class="transcript">Tomorrow in Victorville, it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>between<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> forty six and fifty six.</td>
+              <td class="meta">RMS: -26.43 dBFS<br>F0: 181.88 Hz<br>Flat: 0.1058</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_enunciated_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="ylacombe/expresso" data-text="[excited] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in victorville, it&#x27;ll be *mostly* sunny with temperatures between &lt;emphasis&gt;forty&lt;/emphasis&gt; six &lt;laugh&gt; and &lt;emphasis&gt;fifty&lt;/emphasis&gt; six. [/excited]">
+              <td><code>ex01_laughing_00004</code><br><span class="meta">ylacombe/expresso · test · 8.254s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[excited]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in Victorville, it&#x27;ll be *mostly* sunny with temperatures between <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>forty<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> six &lt;laugh&gt; and <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>fifty<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> six. <span class="tag-pill" style="background:#10b98122;color:#10b981;border:1px solid #10b98155">[/excited]</span></td>
+              <td class="meta">RMS: -20.52 dBFS<br>F0: 184.47 Hz<br>Flat: 0.0999</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_laughing_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="ylacombe/expresso" data-text="[frustrated] &lt;emphasis&gt;monday,&lt;/emphasis&gt; there&#x27;s gonna be haze, but tuesday, look for &lt;emphasis&gt;thunderstorms.&lt;/emphasis&gt;[/frustrated]">
+              <td><code>ex01_confused_00003</code><br><span class="meta">ylacombe/expresso · test · 7.597s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[frustrated]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Monday,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> there&#x27;s gonna be haze, but Tuesday, look for <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>thunderstorms.<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span><span class="tag-pill" style="background:#f9731622;color:#f97316;border:1px solid #f9731655">[/frustrated]</span></td>
+              <td class="meta">RMS: -25.31 dBFS<br>F0: 144.28 Hz<br>Flat: 0.0779</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_confused_00003.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="ylacombe/expresso" data-text="[sad] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in &lt;emphasis&gt;victorville,&lt;/emphasis&gt; it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures between forty six and fifty six. [/sad]">
+              <td><code>ex01_sad_00004</code><br><span class="meta">ylacombe/expresso · test · 6.944s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[sad]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Victorville,<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures between forty six and fifty six. <span class="tag-pill" style="background:#64748b22;color:#64748b;border:1px solid #64748b55">[/sad]</span></td>
+              <td class="meta">RMS: -26.38 dBFS<br>F0: 158.78 Hz<br>Flat: 0.1181</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_sad_00004.wav"></audio></td>
+            </tr>
+            
+            <tr data-split="test" data-source="ylacombe/expresso" data-text="[whisper] &lt;emphasis&gt;tomorrow&lt;/emphasis&gt; in victorville, it&#x27;ll be &lt;emphasis&gt;mostly&lt;/emphasis&gt; sunny with temperatures between forty six and fifty six. [/whisper]">
+              <td><code>ex01_whisper_00004</code><br><span class="meta">ylacombe/expresso · test · 9.29s</span></td>
+              <td class="transcript"><span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[whisper]</span> <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>Tomorrow<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> in Victorville, it&#x27;ll be <span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;emphasis&gt;</span>mostly<span class="tag-pill" style="background:#a855f722;color:#a855f7;border:1px solid #a855f755">&lt;/emphasis&gt;</span> sunny with temperatures between forty six and fifty six. <span class="tag-pill" style="background:#6366f122;color:#6366f1;border:1px solid #6366f155">[/whisper]</span></td>
+              <td class="meta">RMS: -27.75 dBFS<br>F0: 250.61 Hz<br>Flat: 0.1911</td>
+              <td><audio controls preload="none" src="../data/processed/audio/expresso/ex01_whisper_00004.wav"></audio></td>
+            </tr>
+            
+    </tbody>
+  </table>
+<script>
+function filterRows() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const sp = document.getElementById('split').value;
+  const src = document.getElementById('source').value;
+  for (const tr of document.querySelectorAll('#tbody tr')) {
+    const okQ = !q || tr.dataset.text.includes(q);
+    const okS = !sp || tr.dataset.split === sp;
+    const okSrc = !src || tr.dataset.source === src;
+    tr.style.display = (okQ && okS && okSrc) ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

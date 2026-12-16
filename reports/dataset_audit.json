@@ -1,0 +1,35 @@
+{
+  "total_samples": 152,
+  "valid_samples": 152,
+  "invalid_samples": 0,
+  "neutral_untagged_samples": 42,
+  "neutral_ratio": 0.2763,
+  "total_duration_sec": 914.99,
+  "tag_counts": {
+    "whisper": 18,
+    "calm": 16,
+    "loud": 26,
+    "shout": 8,
+    "excited": 25,
+    "frustrated": 20,
+    "angry": 11,
+    "sad": 17,
+    "urgent": 18,
+    "emphasis": 85
+  },
+  "missing_tags": [],
+  "source_counts": {
+    "openslr/librispeech_asr": 20,
+    "packed_contrastive": 24,
+    "synthetic_contrastive": 6,
+    "synthetic_edge_tts": 67,
+    "ylacombe/expresso": 35
+  },
+  "split_counts": {
+    "train": 105,
+    "val": 21,
+    "test": 26
+  },
+  "text_mismatch_count": 0,
+  "sample_errors": []
+}

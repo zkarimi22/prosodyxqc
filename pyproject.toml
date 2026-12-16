@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prosodyxqc"
+version = "0.1.0"
+description = "Prosody-Aware Speech-to-Text (STT) for LLM Dictation via LoRA fine-tuning"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "ProsodyXQC Contributors" }]
+keywords = ["speech-to-text", "asr", "prosody", "whisper", "lora", "llm-dictation", "emotion"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "pyyaml>=6.0",
+    "jiwer>=3.0",
+    "httpx>=0.27",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+synth = [
+    "edge-tts>=6.1",
+]
+train = [
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "transformers>=4.46",
+    "peft>=0.13",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.44",
+    "evaluate>=0.4",
+    "tensorboard>=2.17",
+    "huggingface-hub>=0.26",
+]
+label = [
+    "faster-whisper>=1.1",
+    "funasr>=1.1",
+    "modelscope>=1.18",
+]
+export = [
+    "ctranslate2>=4.5",
+    "faster-whisper>=1.1",
+    "huggingface-hub>=0.26",
+]
+mic = [
+    "sounddevice>=0.5",
+    "webrtcvad-wheels>=2.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+prosodyxqc = "prosodyxqc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

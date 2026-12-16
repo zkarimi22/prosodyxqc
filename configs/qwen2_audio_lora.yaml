@@ -1,0 +1,53 @@
+# Secondary Track: Audio-LLM LoRA Config (Qwen/Qwen2-Audio-7B-Instruct)
+# Recommended hardware: 1x A100-80GB (bf16) or 1x A100-40GB / L40S-48GB (4-bit QLoRA)
+model:
+  base_model_id: "Qwen/Qwen2-Audio-7B-Instruct"
+  load_in_4bit: true
+  semantic_init_special_tokens: true
+  system_prompt: >-
+    Transcribe the speech verbatim with ProsodyXQC inline prosody tags when vocal
+    delivery deviates from neutral: intensity ([whisper], [calm], [loud], [shout]),
+    emotion ([excited], [frustrated], [angry], [sad], [urgent]), and word stress
+    (<emphasis>word</emphasis>). Leave neutral speech untagged.
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  # Adapts BOTH the Whisper-style audio tower AND the Qwen2 language model layers
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "out_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+    - "fc1"
+    - "fc2"
+  modules_to_save:
+    - "embed_tokens"
+    - "lm_head"
+
+data:
+  train_manifest: "data/processed/train.jsonl"
+  val_manifest: "data/processed/val.jsonl"
+  max_audio_sec: 30.0
+
+training:
+  output_dir: "checkpoints/qwen2-audio-7b-prosody-lora"
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.06
+  lr_scheduler_type: "cosine"
+  bf16: true
+  gradient_checkpointing: true
+  eval_steps: 100
+  save_steps: 100
+  logging_steps: 10
+  seed: 42
