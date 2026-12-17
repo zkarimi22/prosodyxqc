@@ -113,8 +113,19 @@ class ProsodyTranscriber:
         if self.backend == "faster_whisper":
             self._ensure_loaded()
             # Pass already-decoded 16 kHz float32 waveform directly to bypass PyAV version bugs
-            segments, _ = self._model.transcribe(wav, language="en", vad_filter=True)
-            raw_text = " ".join(seg.text.strip() for seg in segments).strip()
+            try:
+                segments, _ = self._model.transcribe(wav, language="en", vad_filter=True)
+                raw_text = " ".join(seg.text.strip() for seg in segments).strip()
+            except RuntimeError as exc:
+                if "libcublas" in str(exc) or "cudnn" in str(exc).lower():
+                    from faster_whisper import WhisperModel  # type: ignore
+
+                    self._model = WhisperModel(str(self.model_path), device="cpu", compute_type="int8")
+                    self.device = "cpu"
+                    segments, _ = self._model.transcribe(wav, language="en", vad_filter=True)
+                    raw_text = " ".join(seg.text.strip() for seg in segments).strip()
+                else:
+                    raise
 
         elif self.backend == "hf_transformers":
             import torch  # type: ignore
