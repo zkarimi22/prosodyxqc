@@ -99,9 +99,11 @@ def train_whisper_lora(
 
         load_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
         load_kwargs["device_map"] = "auto"
-    # NOTE: Keep base weights in float32 for non-quantized LoRA training so PyTorch AMP
-    # manages fp16/bf16 autocasting cleanly and `model.generate()` during eval never hits
-    # float32-input vs bfloat16-conv1-bias dtype mismatches.
+    else:
+        # Explicitly load in float32 (Whisper large-v3-turbo defaults to float16 in Transformers v5,
+        # which breaks PyTorch AMP GradScaler with "Attempting to unscale FP16 gradients").
+        # AMP fp16/bf16 still runs forward/backward on GPU Tensor Cores while keeping FP32 master weights.
+        load_kwargs["torch_dtype"] = torch.float32
 
     model = WhisperForConditionalGeneration.from_pretrained(base_model_id, **load_kwargs)
     model.config.use_cache = False
@@ -133,6 +135,10 @@ def train_whisper_lora(
         modules_to_save=list(lora_cfg.get("modules_to_save", ["embed_tokens", "proj_out"])),
     )
     model = get_peft_model(model, peft_config)
+    # Guarantee FP32 master weights on all trainable parameters for PyTorch AMP GradScaler
+    for p in model.parameters():
+        if p.requires_grad and p.dtype != torch.float32:
+            p.data = p.data.to(torch.float32)
     model.print_trainable_parameters()
 
     # Datasets
