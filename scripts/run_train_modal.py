@@ -73,17 +73,23 @@ def run_gpu_pipeline(
                 "python",
                 "scripts/build_full_dataset.py",
                 "--expresso-limit",
-                "4000",
+                "3000",
                 "--librispeech-limit",
-                "2000",
-                "--packed-count",
                 "1500",
+                "--packed-count",
+                "1000",
+                "--synth-passes",
+                "4",
+                "--aligner",
+                "energy_vad",
+                "--emotion-backend",
+                "acoustic",
                 "--out-dir",
                 "/artifacts/data_full",
             ],
             check=True,
         )
-        # Point config dynamically or symlink full dataset into data/processed
+        # Symlink full dataset into data/processed
         subprocess.run(["rm", "-rf", "data/processed"], check=True)
         subprocess.run(["ln", "-s", "/artifacts/data_full", "data/processed"], check=True)
 

@@ -100,10 +100,11 @@ def _stream_hf_expresso(audio_dir: Path, limit: int, base_dir: Path, seed: int =
         out_wav = audio_dir / f"{cid}.wav"
         save_audio(out_wav, arr, sr=TARGET_SAMPLE_RATE)
         style = str(row.get("style", "default"))
+        rel_p = str(out_wav.relative_to(base_dir)) if out_wav.is_relative_to(base_dir) else str(out_wav)
         items.append(
             {
                 "id": cid,
-                "audio_path": str(out_wav.relative_to(base_dir)),
+                "audio_path": rel_p,
                 "plain_text": text,
                 "speaker_id": f"expresso_{row.get('speaker_id', 'ex')}",
                 "source": "ylacombe/expresso",
@@ -141,10 +142,11 @@ def _stream_hf_librispeech(audio_dir: Path, limit: int, base_dir: Path, seed: in
         cid = f"libri_{str(row.get('id', i)).replace('/', '_')}"
         out_wav = audio_dir / f"{cid}.wav"
         save_audio(out_wav, arr, sr=TARGET_SAMPLE_RATE)
+        rel_p = str(out_wav.relative_to(base_dir)) if out_wav.is_relative_to(base_dir) else str(out_wav)
         items.append(
             {
                 "id": cid,
-                "audio_path": str(out_wav.relative_to(base_dir)),
+                "audio_path": rel_p,
                 "plain_text": text,
                 "speaker_id": f"libri_{row.get('speaker_id', 'spk')}",
                 "source": "openslr/librispeech_asr",
@@ -168,6 +170,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=ROOT / "data" / "full_processed")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    args.out_dir = args.out_dir.resolve()
 
     audio_dir = args.out_dir / "audio"
     print(f"[1/5] Streaming up to {args.expresso_limit} Expresso + {args.librispeech_limit} LibriSpeech clips...")
