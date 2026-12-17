@@ -132,9 +132,15 @@ class ProsodyTranscriber:
 
             self._ensure_loaded()
             inputs = self._processor(wav, sampling_rate=sr, return_tensors="pt")
-            input_features = inputs.input_features.to(self.device)
+            model_dtype = next(self._model.parameters()).dtype
+            input_features = inputs.input_features.to(device=self.device, dtype=model_dtype)
             with torch.no_grad():
-                pred_ids = self._model.generate(input_features, max_new_tokens=256)
+                pred_ids = self._model.generate(
+                    input_features,
+                    max_new_tokens=256,
+                    language="en",
+                    task="transcribe",
+                )
             raw_text = self._processor.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
 
         elif self.backend == "acoustic_preview":
