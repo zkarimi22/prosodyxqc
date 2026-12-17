@@ -99,7 +99,7 @@ def train_whisper_lora(
 
         load_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
         load_kwargs["device_map"] = "auto"
-    elif train_cfg.get("bf16", False) and torch.cuda.is_available():
+    elif train_cfg.get("bf16", False) and torch.cuda.is_available() and torch.cuda.is_bf16_supported():
         load_kwargs["torch_dtype"] = torch.bfloat16
 
     model = WhisperForConditionalGeneration.from_pretrained(base_model_id, **load_kwargs)
