@@ -140,6 +140,7 @@ class ProsodyTranscriber:
                     max_new_tokens=256,
                     language="en",
                     task="transcribe",
+                    repetition_penalty=1.1,
                 )
             raw_text = self._processor.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
 
