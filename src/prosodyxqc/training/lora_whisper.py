@@ -124,11 +124,6 @@ def train_whisper_lora(
     elif bool(train_cfg.get("gradient_checkpointing", True)):
         model.enable_input_require_grads()
 
-    lora_sig = inspect.signature(LoraConfig.__init__).parameters
-    extra_lora_kwargs: dict[str, Any] = {}
-    if "ensure_weight_tying" in lora_sig and getattr(model.config, "tie_word_embeddings", False):
-        extra_lora_kwargs["ensure_weight_tying"] = True
-
     peft_config = LoraConfig(
         r=int(lora_cfg.get("r", 32)),
         lora_alpha=int(lora_cfg.get("lora_alpha", 64)),
@@ -136,7 +131,6 @@ def train_whisper_lora(
         bias=str(lora_cfg.get("bias", "none")),
         target_modules=list(lora_cfg["target_modules"]),
         modules_to_save=list(lora_cfg.get("modules_to_save", ["embed_tokens", "proj_out"])),
-        **extra_lora_kwargs,
     )
     model = get_peft_model(model, peft_config)
     model.print_trainable_parameters()
