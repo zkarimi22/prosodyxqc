@@ -7,6 +7,7 @@ registered atomic prosody tokens in `tokenizer.json` and `vocabulary.json`.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -60,6 +61,42 @@ def export_to_ctranslate2(
 
     print(f"[ProsodyXQC] Running: {' '.join(cmd)}")
     subprocess.run(cmd, check=True)
+
+    # CRITICAL for Whisper large-v3 / large-v3-turbo (128 mel bins):
+    # faster-whisper defaults to 80 mel bins if `preprocessor_config.json` is missing from ct2_model/.
+    # Transformers v5 may save it as `feature_extractor_config.json` or omit it.
+    dst_preproc = dst / "preprocessor_config.json"
+    if not dst_preproc.exists():
+        if (src / "preprocessor_config.json").exists():
+            shutil.copy2(src / "preprocessor_config.json", dst_preproc)
+        elif (src / "feature_extractor_config.json").exists():
+            shutil.copy2(src / "feature_extractor_config.json", dst_preproc)
+        else:
+            num_mels = 128
+            cfg_path = src / "config.json"
+            if cfg_path.exists():
+                num_mels = int(json.loads(cfg_path.read_text(encoding="utf-8")).get("num_mel_bins", 128))
+            dst_preproc.write_text(
+                json.dumps(
+                    {
+                        "chunk_length": 30,
+                        "feature_size": num_mels,
+                        "hop_length": 160,
+                        "n_fft": 400,
+                        "n_samples": 480000,
+                        "nb_max_frames": 3000,
+                        "padding_side": "right",
+                        "padding_value": 0.0,
+                        "processor_class": "WhisperProcessor",
+                        "return_attention_mask": False,
+                        "sampling_rate": 16000,
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            print(f"[ProsodyXQC] Wrote {dst_preproc} with feature_size={num_mels} for faster-whisper.")
+
     print(f"[ProsodyXQC] CTranslate2 model exported to {dst} (quantization={quantization})")
     return dst
 
