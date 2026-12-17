@@ -146,7 +146,8 @@ class FasterWhisperAligner:
         text: str,
         audio_path: Optional[str] = None,
     ) -> list[WordTimestamp]:
-        source = audio_path if audio_path is not None else audio.astype(np.float32)
+        # Pass already-decoded 16 kHz float32 waveform directly to bypass PyAV compatibility issues
+        source = audio.astype(np.float32)
         segments, _ = self.model.transcribe(
             source,
             word_timestamps=True,

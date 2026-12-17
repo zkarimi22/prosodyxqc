@@ -112,7 +112,8 @@ class ProsodyTranscriber:
 
         if self.backend == "faster_whisper":
             self._ensure_loaded()
-            segments, _ = self._model.transcribe(str(audio_path), language="en", vad_filter=True)
+            # Pass already-decoded 16 kHz float32 waveform directly to bypass PyAV version bugs
+            segments, _ = self._model.transcribe(wav, language="en", vad_filter=True)
             raw_text = " ".join(seg.text.strip() for seg in segments).strip()
 
         elif self.backend == "hf_transformers":

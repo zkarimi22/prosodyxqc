@@ -139,6 +139,33 @@ def train_whisper_lora(
     for p in model.parameters():
         if p.requires_grad and p.dtype != torch.float32:
             p.data = p.data.to(torch.float32)
+
+    # Freeze gradients on the original 51,866 pretrained Whisper vocabulary rows so ONLY
+    # the 20 newly registered prosody token rows update (prevents English WER drift).
+    orig_vocab = tok_summary.original_vocab_size
+    if bool(model_cfg.get("freeze_original_vocab_rows", True)) and tok_summary.num_added > 0:
+        masked_layers = 0
+        for name, param in model.named_parameters():
+            if (
+                param.requires_grad
+                and ("embed_tokens" in name or "proj_out" in name)
+                and param.ndim == 2
+                and param.shape[0] > orig_vocab
+            ):
+                def _make_mask_hook(n_orig: int):
+                    def _hook(grad: Any) -> Any:
+                        g = grad.clone()
+                        g[:n_orig] = 0
+                        return g
+                    return _hook
+
+                param.register_hook(_make_mask_hook(orig_vocab))
+                masked_layers += 1
+        print(
+            f"[ProsodyXQC] Masked gradients on original {orig_vocab} vocab rows across "
+            f"{masked_layers} embedding/head tensors (only {tok_summary.num_added} prosody tokens update)."
+        )
+
     model.print_trainable_parameters()
 
     # Datasets
