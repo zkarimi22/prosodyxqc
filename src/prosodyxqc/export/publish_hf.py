@@ -50,6 +50,17 @@ def publish_to_huggingface(
             commit_message="Update Model Card",
         )
 
+    eval_report = Path("reports/eval_finetuned_report.md")
+    if eval_report.exists():
+        print(f"[ProsodyXQC] Uploading benchmark report from {eval_report}...")
+        api.upload_file(
+            path_or_fileobj=str(eval_report),
+            path_in_repo="eval_finetuned_report.md",
+            repo_id=repo_id,
+            repo_type="model",
+            commit_message="Upload post-training evaluation report",
+        )
+
     url = f"https://huggingface.co/{repo_id}"
     print(f"[ProsodyXQC] Published successfully: {url}")
     return url
