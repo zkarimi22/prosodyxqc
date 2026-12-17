@@ -99,8 +99,9 @@ def train_whisper_lora(
 
         load_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
         load_kwargs["device_map"] = "auto"
-    elif train_cfg.get("bf16", False) and torch.cuda.is_available() and torch.cuda.is_bf16_supported():
-        load_kwargs["torch_dtype"] = torch.bfloat16
+    # NOTE: Keep base weights in float32 for non-quantized LoRA training so PyTorch AMP
+    # manages fp16/bf16 autocasting cleanly and `model.generate()` during eval never hits
+    # float32-input vs bfloat16-conv1-bias dtype mismatches.
 
     model = WhisperForConditionalGeneration.from_pretrained(base_model_id, **load_kwargs)
     model.config.use_cache = False
@@ -123,6 +124,11 @@ def train_whisper_lora(
     elif bool(train_cfg.get("gradient_checkpointing", True)):
         model.enable_input_require_grads()
 
+    lora_sig = inspect.signature(LoraConfig.__init__).parameters
+    extra_lora_kwargs: dict[str, Any] = {}
+    if "ensure_weight_tying" in lora_sig and getattr(model.config, "tie_word_embeddings", False):
+        extra_lora_kwargs["ensure_weight_tying"] = True
+
     peft_config = LoraConfig(
         r=int(lora_cfg.get("r", 32)),
         lora_alpha=int(lora_cfg.get("lora_alpha", 64)),
@@ -130,6 +136,7 @@ def train_whisper_lora(
         bias=str(lora_cfg.get("bias", "none")),
         target_modules=list(lora_cfg["target_modules"]),
         modules_to_save=list(lora_cfg.get("modules_to_save", ["embed_tokens", "proj_out"])),
+        **extra_lora_kwargs,
     )
     model = get_peft_model(model, peft_config)
     model.print_trainable_parameters()
@@ -187,8 +194,16 @@ def train_whisper_lora(
             "combined_score": round(combined, 4),
         }
 
-    use_bf16 = bool(train_cfg.get("bf16", False)) and torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    # Require hardware-native bf16 (Ampere/Ada/Hopper SM >= 8.0 like L4/A100/3090/4090).
+    # Turing GPUs (Colab T4, SM 7.5) emulate bf16 in software (~10x slower) so use native fp16 instead!
+    has_native_bf16 = (
+        torch.cuda.is_available()
+        and torch.cuda.get_device_capability(0)[0] >= 8
+        and torch.cuda.is_bf16_supported()
+    )
+    use_bf16 = bool(train_cfg.get("bf16", False)) and has_native_bf16
     use_fp16 = bool(train_cfg.get("fp16", False)) and torch.cuda.is_available() and not use_bf16
+    print(f"[ProsodyXQC] Precision mode: bf16={use_bf16}, fp16={use_fp16} (native_bf16={has_native_bf16})")
 
     per_dev_bs = int(train_cfg.get("per_device_train_batch_size", 8))
     grad_accum = int(train_cfg.get("gradient_accumulation_steps", 4))
