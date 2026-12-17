@@ -24,6 +24,11 @@ def merge_whisper_lora_adapter(
     from transformers import WhisperForConditionalGeneration, WhisperProcessor  # type: ignore
 
     adapter_path = Path(adapter_dir)
+    if not adapter_path.exists():
+        raise FileNotFoundError(
+            f"LoRA adapter directory not found: {adapter_path}. "
+            "Ensure `prosodyxqc train` completed successfully before running merge."
+        )
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -44,6 +49,13 @@ def merge_whisper_lora_adapter(
     print(f"[ProsodyXQC] Attaching LoRA adapter from {adapter_path} and merging weights...")
     peft_model = PeftModel.from_pretrained(base_model, str(adapter_path))
     merged = peft_model.merge_and_unload()
+
+    # Keep vocab_size & weight-tying metadata consistent with modules_to_save=[embed_tokens, proj_out]
+    merged.config.vocab_size = len(processor.tokenizer)
+    in_emb = merged.get_input_embeddings()
+    out_emb = merged.get_output_embeddings()
+    if in_emb is not None and out_emb is not None and in_emb.weight.data_ptr() != out_emb.weight.data_ptr():
+        merged.config.tie_word_embeddings = False
 
     merged.save_pretrained(str(out_path), safe_serialization=True)
     processor.save_pretrained(str(out_path))

@@ -31,6 +31,19 @@ def export_to_ctranslate2(
             "pip install ctranslate2 faster-whisper transformers"
         )
 
+    # Ensure fast tokenizer.json exists (required by faster-whisper / CTranslate2)
+    if not (src / "tokenizer.json").exists():
+        try:
+            from transformers import WhisperTokenizerFast  # type: ignore
+
+            fast_tok = WhisperTokenizerFast.from_pretrained(str(src))
+            fast_tok.save_pretrained(str(src))
+        except Exception:
+            pass
+
+    copy_candidates = ["tokenizer.json", "preprocessor_config.json", "added_tokens.json"]
+    copy_files = [f for f in copy_candidates if (src / f).exists()]
+
     cmd = [
         converter,
         "--model",
@@ -39,11 +52,9 @@ def export_to_ctranslate2(
         str(dst),
         "--quantization",
         quantization,
-        "--copy_files",
-        "tokenizer.json",
-        "preprocessor_config.json",
-        "added_tokens.json",
     ]
+    if copy_files:
+        cmd.extend(["--copy_files", *copy_files])
     if force:
         cmd.append("--force")
 

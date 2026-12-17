@@ -16,6 +16,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 from pathlib import Path
 from typing import Any
@@ -52,7 +53,7 @@ def train_whisper_lora(
         Seq2SeqTrainingArguments,
         WhisperForConditionalGeneration,
         WhisperProcessor,
-        WhisperTokenizer,
+        WhisperTokenizerFast,
     )
 
     cfg = load_training_config(config_path)
@@ -74,7 +75,7 @@ def train_whisper_lora(
         preserve_gain_floor=bool(model_cfg.get("preserve_gain_floor", False)),
         reference_log_max=float(model_cfg.get("reference_log_max", 0.0)),
     )
-    tokenizer = WhisperTokenizer.from_pretrained(
+    tokenizer = WhisperTokenizerFast.from_pretrained(
         base_model_id,
         language=model_cfg.get("language", "en"),
         task=model_cfg.get("task", "transcribe"),
@@ -166,6 +167,7 @@ def train_whisper_lora(
         label_ids = eval_pred.label_ids
         if isinstance(pred_ids, tuple):
             pred_ids = pred_ids[0]
+        pred_ids = np.where(pred_ids != -100, pred_ids, tokenizer.pad_token_id)
         label_ids = np.where(label_ids != -100, label_ids, tokenizer.pad_token_id)
 
         # Keep prosody tags intact by decoding with skip_special_tokens=True ONLY for
@@ -211,6 +213,14 @@ def train_whisper_lora(
         logging_steps = max(1, min(logging_steps, steps_per_epoch))
 
     grad_ckpt = bool(train_cfg.get("gradient_checkpointing", True))
+    warmup_val = float(train_cfg.get("warmup_ratio", 0.08))
+    sig_params = inspect.signature(Seq2SeqTrainingArguments.__init__).parameters
+    warmup_kwargs: dict[str, Any] = (
+        {"warmup_ratio": warmup_val}
+        if "warmup_ratio" in sig_params
+        else {"warmup_steps": warmup_val}
+    )
+
     training_args = Seq2SeqTrainingArguments(
         output_dir=str(output_dir),
         num_train_epochs=num_epochs,
@@ -219,7 +229,7 @@ def train_whisper_lora(
         per_device_eval_batch_size=int(train_cfg.get("per_device_eval_batch_size", 8)),
         gradient_accumulation_steps=grad_accum,
         learning_rate=float(train_cfg.get("learning_rate", 1.5e-4)),
-        warmup_ratio=float(train_cfg.get("warmup_ratio", 0.08)),
+        **warmup_kwargs,
         lr_scheduler_type=str(train_cfg.get("lr_scheduler_type", "cosine")),
         weight_decay=float(train_cfg.get("weight_decay", 0.01)),
         bf16=use_bf16,

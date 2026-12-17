@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 from pathlib import Path
 from typing import Any
@@ -139,6 +140,14 @@ def train_qwen2_audio_lora(
             model_inputs["labels"] = labels
             return model_inputs
 
+    warmup_val = float(train_cfg.get("warmup_ratio", 0.06))
+    sig_params = inspect.signature(TrainingArguments.__init__).parameters
+    warmup_kwargs: dict[str, Any] = (
+        {"warmup_ratio": warmup_val}
+        if "warmup_ratio" in sig_params
+        else {"warmup_steps": warmup_val}
+    )
+
     args = TrainingArguments(
         output_dir=str(output_dir),
         num_train_epochs=float(train_cfg.get("num_train_epochs", 3)),
@@ -146,10 +155,11 @@ def train_qwen2_audio_lora(
         per_device_eval_batch_size=int(train_cfg.get("per_device_eval_batch_size", 2)),
         gradient_accumulation_steps=int(train_cfg.get("gradient_accumulation_steps", 8)),
         learning_rate=float(train_cfg.get("learning_rate", 1.0e-4)),
-        warmup_ratio=float(train_cfg.get("warmup_ratio", 0.06)),
+        **warmup_kwargs,
         lr_scheduler_type="cosine",
         bf16=True,
         gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         eval_strategy="steps",
         eval_steps=int(train_cfg.get("eval_steps", 100)),
         save_steps=int(train_cfg.get("save_steps", 100)),

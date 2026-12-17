@@ -45,7 +45,7 @@ training:
   warmup_ratio: 0.08
   lr_scheduler_type: "cosine"
   weight_decay: 0.01
-  bf16: false
+  bf16: true   # Automatically used on L4 / RTX 3090 / 4090; falls back to fp16 on T4
   fp16: true
   gradient_checkpointing: true
   eval_strategy: "steps"
