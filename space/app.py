@@ -22,6 +22,14 @@ from faster_whisper import WhisperModel
 from huggingface_hub import snapshot_download
 from scipy.signal import resample_poly
 
+try:
+    import spaces  # Preinstalled on Hugging Face ZeroGPU Spaces
+
+    gpu_decorator = spaces.GPU(duration=30)
+except Exception:
+    def gpu_decorator(fn):  # type: ignore[misc]
+        return fn
+
 REPO_ID = os.environ.get("PROSODYXQC_MODEL_REPO", "zalmaytech/prosodyxqc-whisper-large-v3-turbo")
 TARGET_SR = 16_000
 
@@ -174,6 +182,7 @@ def render_colorized_html(text: str, tags: list[str], audio_sec: float, latency_
     """
 
 
+@gpu_decorator
 def transcribe_voice(audio_tuple: Optional[tuple[int, np.ndarray]], use_vad: bool):
     if audio_tuple is None:
         empty = '<div style="padding:16px;color:#94a3b8;">Record from your microphone or upload an audio clip above.</div>'
