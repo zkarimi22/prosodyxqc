@@ -431,12 +431,39 @@ HEADER_HTML = """
 </div>
 """
 
+XQC_THUMB_URL = "https://raw.githubusercontent.com/zkarimi22/prosodyxqc/main/space/assets/xqc-123.png"
+
+XQC_THUMB_HTML = f"""
+<div style="background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;overflow:hidden;margin-bottom:8px;">
+  <div style="display:flex;align-items:center;gap:14px;padding:10px 12px;">
+    <img src="{XQC_THUMB_URL}" alt="xQc agent rant thumbnail"
+         style="width:92px;height:86px;object-fit:cover;border-radius:6px;border:1px solid #E5E5E5;flex-shrink:0;" />
+    <div style="min-width:0;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;
+                  color:#737373;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">
+        Featured Sample · 28.4s
+      </div>
+      <div style="font-size:14px;font-weight:600;color:#111111;letter-spacing:-0.01em;line-height:1.3;">
+        xQc prompting his AI agent
+      </div>
+      <div style="font-size:12px;color:#525252;margin-top:4px;line-height:1.4;">
+        Pre-loaded below — press Play or click <b>Transcribe</b>, or hit the mic icon to record your own voice.
+      </div>
+    </div>
+  </div>
+</div>
+"""
+
 with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
     gr.HTML(HEADER_HTML)
 
+    default_audio = DEMO_EXAMPLES[0][0] if DEMO_EXAMPLES else None
+
     with gr.Row(equal_height=False):
         with gr.Column(scale=5):
+            gr.HTML(XQC_THUMB_HTML)
             audio_input = gr.Audio(
+                value=default_audio,
                 sources=["microphone", "upload"],
                 type="numpy",
                 label="Audio Input (Microphone or File)",
