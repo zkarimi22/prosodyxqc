@@ -175,34 +175,36 @@ print(f"[ProsodyXQC Space] Ready! Vocab size: {len(PROCESSOR.tokenizer)}")
 
 
 EXAMPLE_SPECS = [
+    ("xQc prompting his AI agent (angry / loud)", "data/processed/audio/samples/xqc_agent_rant.wav"),
     ("Contrastive: calm -> loud + frustrated", "data/processed/audio/synthetic/syn_contrast_01.wav"),
-    ("Whisper (Expresso human speech)", "data/processed/audio/expresso/ex01_whisper_00001.wav"),
     ("Excited (Expresso human speech)", "data/processed/audio/expresso/ex01_happy_00001.wav"),
     ("Sad (Expresso human speech)", "data/processed/audio/expresso/ex01_sad_00001.wav"),
-    ("Shout + Urgent (synthetic incident)", "data/processed/audio/synthetic/syn_shout_01.wav"),
+    ("Shout + Urgent (incident escalation)", "data/processed/audio/synthetic/syn_shout_01.wav"),
 ]
 
 
-def _fetch_demo_examples() -> list[list[str]]:
+def _fetch_demo_examples() -> tuple[list[list[str]], list[str]]:
     ex_dir = Path("/tmp/prosodyxqc_examples")
     ex_dir.mkdir(parents=True, exist_ok=True)
     base_url = "https://raw.githubusercontent.com/zkarimi22/prosodyxqc/main/"
     examples: list[list[str]] = []
-    for _, rel_path in EXAMPLE_SPECS:
+    labels: list[str] = []
+    for label, rel_path in EXAMPLE_SPECS:
         local_p = ex_dir / Path(rel_path).name
         if not local_p.exists():
             try:
-                r = httpx.get(base_url + rel_path, timeout=15.0, follow_redirects=True)
+                r = httpx.get(base_url + rel_path, timeout=20.0, follow_redirects=True)
                 if r.status_code == 200 and len(r.content) > 1000:
                     local_p.write_bytes(r.content)
             except Exception:
                 continue
         if local_p.exists():
             examples.append([str(local_p)])
-    return examples
+            labels.append(label)
+    return examples, labels
 
 
-DEMO_EXAMPLES = _fetch_demo_examples()
+DEMO_EXAMPLES, DEMO_LABELS = _fetch_demo_examples()
 
 
 def preprocess_gradio_audio(audio_tuple: tuple[int, np.ndarray]) -> tuple[np.ndarray, float]:
@@ -444,12 +446,16 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
             styled_output = gr.HTML(value=_empty_sheet())
 
     if DEMO_EXAMPLES:
+        ex_params = inspect.signature(gr.Examples.__init__).parameters
+        ex_kwargs: dict = {}
+        if "example_labels" in ex_params:
+            ex_kwargs["example_labels"] = DEMO_LABELS
         gr.Examples(
             examples=DEMO_EXAMPLES,
             inputs=[audio_input],
-            outputs=[styled_output],
             label="Sample Clips (click one, then click Transcribe)",
             cache_examples=False,
+            **ex_kwargs,
         )
 
     with gr.Row():
