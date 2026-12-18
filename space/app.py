@@ -158,6 +158,43 @@ label span {
   letter-spacing: 0.01em !important;
 }
 
+/* Unified featured-clip + compact audio waveform card */
+.media-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.media-card > .block,
+.media-card .gr-box,
+.media-card .block {
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.media-card .audio-compact {
+  border-top: 1px solid var(--border-hairline) !important;
+  padding: 10px 12px 6px 12px !important;
+}
+.media-card .audio-compact [data-testid="waveform-Audio Input"],
+.media-card .audio-compact .waveform-container,
+.media-card .audio-compact canvas,
+.media-card .audio-compact wave {
+  max-height: 44px !important;
+  height: 44px !important;
+}
+.media-card .audio-compact .controls {
+  padding-top: 4px !important;
+  padding-bottom: 2px !important;
+}
+.media-card .transcribe-wrap {
+  padding: 8px 12px 12px 12px !important;
+}
+
 footer {
   display: none !important;
 }
@@ -233,6 +270,14 @@ def strip_prosody_tags(text: str) -> str:
     stripped = TAG_REGEX.sub(" ", text)
     stripped = re.sub(r"\s+", " ", stripped).strip()
     return re.sub(r"\s+([,.;:!?])", r"\1", stripped)
+
+
+_PROFANITY_REGEX = re.compile(r"(f)uck([a-z]*)", flags=re.IGNORECASE)
+
+
+def censor_profanity(text: str) -> str:
+    """Mask f-word variants (e.g. fuck -> f@$k, fucking -> f@$king) while preserving tags & emphasis."""
+    return _PROFANITY_REGEX.sub(lambda m: f"{m.group(1)}@$k{m.group(2)}", text)
 
 
 def extract_detected_tags(text: str) -> list[str]:
@@ -346,6 +391,7 @@ def transcribe_voice(audio_tuple: Optional[tuple[int, np.ndarray]]):
             repetition_penalty=1.1,
         )
     tagged = PROCESSOR.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
+    tagged = censor_profanity(tagged)
     latency = time.perf_counter() - t0
 
     plain = strip_prosody_tags(tagged)
@@ -434,22 +480,17 @@ HEADER_HTML = """
 XQC_THUMB_URL = "https://raw.githubusercontent.com/zkarimi22/prosodyxqc/main/space/assets/xqc-123.png"
 
 XQC_THUMB_HTML = f"""
-<div style="background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px;overflow:hidden;margin-bottom:8px;">
-  <div style="display:flex;align-items:center;gap:14px;padding:10px 12px;">
-    <img src="{XQC_THUMB_URL}" alt="xQc agent rant thumbnail"
-         style="width:92px;height:86px;object-fit:cover;border-radius:6px;border:1px solid #E5E5E5;flex-shrink:0;" />
-    <div style="min-width:0;">
-      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;
-                  color:#737373;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">
-        Featured Sample · 28.4s
-      </div>
-      <div style="font-size:14px;font-weight:600;color:#111111;letter-spacing:-0.01em;line-height:1.3;">
-        xQc prompting his AI agent
-      </div>
-      <div style="font-size:12px;color:#525252;margin-top:4px;line-height:1.4;">
-        Pre-loaded below — press Play or click <b>Transcribe</b>, or hit the mic icon to record your own voice.
-      </div>
-    </div>
+<div style="position:relative;width:100%;background:#111111;overflow:hidden;">
+  <img src="{XQC_THUMB_URL}" alt="xQc agent rant thumbnail"
+       style="display:block;width:100%;height:260px;object-fit:contain;background:#0a0a0a;" />
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;
+              background:#FFFFFF;border-top:1px solid #E5E5E5;">
+    <span style="font-size:13px;font-weight:600;color:#111111;letter-spacing:-0.01em;">
+      xQc prompting his AI agent
+    </span>
+    <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#737373;">
+      FEATURED · 28.4s
+    </span>
   </div>
 </div>
 """
@@ -461,14 +502,20 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
 
     with gr.Row(equal_height=False):
         with gr.Column(scale=5):
-            gr.HTML(XQC_THUMB_HTML)
-            audio_input = gr.Audio(
-                value=default_audio,
-                sources=["microphone", "upload"],
-                type="numpy",
-                label="Audio Input (Microphone or File)",
-            )
-            transcribe_btn = gr.Button("Transcribe", variant="primary")
+            with gr.Group(elem_classes=["media-card"]):
+                gr.HTML(XQC_THUMB_HTML)
+                audio_input = gr.Audio(
+                    value=default_audio,
+                    sources=["microphone", "upload"],
+                    type="numpy",
+                    show_label=False,
+                    elem_classes=["audio-compact"],
+                )
+                transcribe_btn = gr.Button(
+                    "Transcribe",
+                    variant="primary",
+                    elem_classes=["transcribe-wrap"],
+                )
         with gr.Column(scale=7):
             styled_output = gr.HTML(value=_empty_sheet())
 
