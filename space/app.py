@@ -8,6 +8,7 @@ Works on Chromebook, macOS, Windows, iOS, and Android browsers.
 from __future__ import annotations
 
 import html
+import inspect
 import math
 import os
 import re
@@ -236,7 +237,14 @@ def compare_llm_responses(
         return err, err
 
 
-with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT", theme=gr.themes.Soft()) as demo:
+_TB_PARAMS = inspect.signature(gr.Textbox.__init__).parameters
+_COPY_KW = (
+    {"buttons": ["copy"]}
+    if "buttons" in _TB_PARAMS
+    else ({"show_copy_button": True} if "show_copy_button" in _TB_PARAMS else {})
+)
+
+with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
     gr.Markdown(
         """
         # 🎙️ ProsodyXQC — Prosody-Aware Speech-to-Text for LLM Dictation
@@ -267,12 +275,12 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT", theme=gr.themes.Soft())
         tagged_box = gr.Textbox(
             label="Prosody-Tagged Output (Copy & Paste into ChatGPT / Claude / Gemini)",
             lines=3,
-            show_copy_button=True,
+            **_COPY_KW,
         )
         plain_box = gr.Textbox(
             label="Plain STT Equivalent (Tags Stripped)",
             lines=3,
-            show_copy_button=True,
+            **_COPY_KW,
         )
 
     with gr.Accordion("📋 Downstream LLM System Prompt (Copy into ChatGPT / Claude / Gemini)", open=False):
@@ -285,7 +293,7 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT", theme=gr.themes.Soft())
             value=LLM_PROMPTS["Standard (Recommended)"],
             lines=6,
             label="System Prompt",
-            show_copy_button=True,
+            **_COPY_KW,
         )
         prompt_selector.change(lambda k: LLM_PROMPTS[k], inputs=prompt_selector, outputs=prompt_box)
 
@@ -318,4 +326,8 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT", theme=gr.themes.Soft())
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    launch_params = inspect.signature(demo.launch).parameters
+    if "theme" in launch_params:
+        demo.launch(theme=gr.themes.Soft())
+    else:
+        demo.launch()
