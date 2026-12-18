@@ -85,16 +85,10 @@ def get_model() -> WhisperModel:
     )
     ct2_dir = os.path.join(local_root, "ct2")
 
-    device = "cpu"
-    compute_type = "int8"
-    try:
-        import ctranslate2
-
-        if ctranslate2.get_cuda_device_count() > 0:
-            device = "cuda"
-            compute_type = "int8_float16"
-    except Exception:
-        pass
+    # Default to CPU int8 so the Space runs cleanly on both Free CPU Basic and ZeroGPU
+    # (avoids ZeroGPU's "CUDA initialized in main process" error and CUDA library mismatches).
+    device = os.environ.get("PROSODYXQC_DEVICE", "cpu")
+    compute_type = "int8_float16" if device == "cuda" else "int8"
 
     _MODEL = WhisperModel(ct2_dir, device=device, compute_type=compute_type)
     return _MODEL
