@@ -10,6 +10,34 @@ ProsodyXQC:
   "[calm] I told you to check the deployment logs, [/calm] [loud][frustrated] why is the webhook <emphasis>still</emphasis> failing?! [/frustrated][/loud]"
 ```
 
+## Published Model on Hugging Face
+
+The trained ProsodyXQC model (both full merged `safetensors` and 880 MB quantized CTranslate2 `faster-whisper` weights) is live at:
+
+**https://huggingface.co/zalmaytech/prosodyxqc-whisper-large-v3-turbo**
+
+### Held-Out Test Benchmarks (`348` Clips — `reports/eval_finetuned_report.md`)
+
+| Metric | Value |
+| :--- | :---: |
+| **Plain WER** (tags stripped) | **3.35%** *(Normalized WER: **1.51%**)* |
+| **Tag Macro-F1 / Micro-F1** | **0.837** / **0.785** |
+| **Emotion F1** (`excited 0.993`, `frustrated 0.957`, `angry 1.000`, `urgent 0.857`, `sad 0.846`) | **0.948** |
+| **Intensity F1** (`whisper 1.000`, `shout 1.000`, `loud 0.759`, `calm 0.326`) | **0.538** |
+| **Span Boundary IoU** | **0.826** |
+| **Neutral Hallucination Rate** (`109` neutral clips) | **3.67%** |
+| **Tag Grammar Validity Rate** | **100.00%** |
+
+### Quick Local Dictation (Mac / Linux / Windows)
+
+```bash
+pip install -e ".[export,mic]"
+python -c 'from huggingface_hub import snapshot_download; snapshot_download("zalmaytech/prosodyxqc-whisper-large-v3-turbo", allow_patterns=["ct2/*"], local_dir="./hf_model")'
+
+# Live microphone dictation (6 seconds)
+prosodyxqc dictate --mic --seconds 6 --model ./hf_model/ct2 --backend faster_whisper --device cpu
+```
+
 ## What Is Built & Verified in This Repository
 
 Everything except the final CUDA GPU fine-tuning run is already built, tested, and verified end-to-end:
