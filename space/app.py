@@ -1,7 +1,8 @@
 """Hugging Face Space (Gradio Web App) for ProsodyXQC Live Voice Dictation.
 
-Runs `zalmaytech/prosodyxqc-whisper-large-v3-turbo` (880 MB CTranslate2 int8)
-smoothly on Hugging Face Spaces free CPU Basic tier (or GPU if upgraded).
+Uses Hugging Face `transformers` (`WhisperForConditionalGeneration` + `WhisperProcessor`)
+with ZeroGPU (`@spaces.GPU`) so all 20 registered atomic prosody tokens (IDs 51866..51885)
+are decoded losslessly without `faster-whisper`'s `>= timestamp_begin` token filter.
 Works on Chromebook, macOS, Windows, iOS, and Android browsers.
 """
 
@@ -13,14 +14,15 @@ import math
 import os
 import re
 import time
+from pathlib import Path
 from typing import Optional
 
 import gradio as gr
 import httpx
 import numpy as np
-from faster_whisper import WhisperModel
-from huggingface_hub import snapshot_download
+import torch
 from scipy.signal import resample_poly
+from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
 try:
     import spaces  # Preinstalled on Hugging Face ZeroGPU Spaces
@@ -79,28 +81,47 @@ LLM_PROMPTS = {
     ),
 }
 
-_MODEL: Optional[WhisperModel] = None
+# Load globally at startup per Hugging Face ZeroGPU best practice
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DTYPE = torch.float16 if DEVICE == "cuda" else torch.float32
+
+print(f"[ProsodyXQC Space] Loading {REPO_ID} on {DEVICE} ({DTYPE})...")
+PROCESSOR = WhisperProcessor.from_pretrained(REPO_ID)
+MODEL = WhisperForConditionalGeneration.from_pretrained(REPO_ID, torch_dtype=DTYPE).to(DEVICE)
+MODEL.eval()
+print(f"[ProsodyXQC Space] Ready! Vocab size: {len(PROCESSOR.tokenizer)}")
 
 
-def get_model() -> WhisperModel:
-    """Lazy-download and load the 880 MB quantized CTranslate2 model from Hugging Face."""
-    global _MODEL
-    if _MODEL is not None:
-        return _MODEL
+# Download a few sample test clips from GitHub so users can 1-click test every prosody style
+EXAMPLE_SPECS = [
+    ("Contrastive: calm -> loud+frustrated", "data/processed/audio/synthetic/syn_contrast_01.wav"),
+    ("Real Human Whisper (Expresso)", "data/processed/audio/expresso/ex01_whisper_00001.wav"),
+    ("Real Human Happy/Excited (Expresso)", "data/processed/audio/expresso/ex01_happy_00001.wav"),
+    ("Real Human Sad (Expresso)", "data/processed/audio/expresso/ex01_sad_00001.wav"),
+    ("Shout + Urgent Incident", "data/processed/audio/synthetic/syn_shout_01.wav"),
+]
 
-    local_root = snapshot_download(
-        repo_id=REPO_ID,
-        allow_patterns=["ct2/*"],
-    )
-    ct2_dir = os.path.join(local_root, "ct2")
 
-    # Default to CPU int8 so the Space runs cleanly on both Free CPU Basic and ZeroGPU
-    # (avoids ZeroGPU's "CUDA initialized in main process" error and CUDA library mismatches).
-    device = os.environ.get("PROSODYXQC_DEVICE", "cpu")
-    compute_type = "int8_float16" if device == "cuda" else "int8"
+def _fetch_demo_examples() -> list[list[str]]:
+    ex_dir = Path("/tmp/prosodyxqc_examples")
+    ex_dir.mkdir(parents=True, exist_ok=True)
+    base_url = "https://raw.githubusercontent.com/zkarimi22/prosodyxqc/main/"
+    examples: list[list[str]] = []
+    for _, rel_path in EXAMPLE_SPECS:
+        local_p = ex_dir / Path(rel_path).name
+        if not local_p.exists():
+            try:
+                r = httpx.get(base_url + rel_path, timeout=15.0, follow_redirects=True)
+                if r.status_code == 200 and len(r.content) > 1000:
+                    local_p.write_bytes(r.content)
+            except Exception:
+                continue
+        if local_p.exists():
+            examples.append([str(local_p)])
+    return examples
 
-    _MODEL = WhisperModel(ct2_dir, device=device, compute_type=compute_type)
-    return _MODEL
+
+DEMO_EXAMPLES = _fetch_demo_examples()
 
 
 def preprocess_gradio_audio(audio_tuple: tuple[int, np.ndarray]) -> tuple[np.ndarray, float]:
@@ -108,7 +129,6 @@ def preprocess_gradio_audio(audio_tuple: tuple[int, np.ndarray]) -> tuple[np.nda
     sr, data = audio_tuple
     arr = np.asarray(data)
 
-    # Convert integer PCM cleanly to [-1, 1] without destroying relative loudness
     if np.issubdtype(arr.dtype, np.integer):
         max_val = float(np.iinfo(arr.dtype).max)
         arr = arr.astype(np.float32) / max_val
@@ -176,27 +196,37 @@ def render_colorized_html(text: str, tags: list[str], audio_sec: float, latency_
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
                   border-top:1px solid #1e293b;padding-top:12px;font-size:12px;color:#94a3b8;">
         <div><b>Detected Prosody:</b> {tag_summary}</div>
-        <div>Audio: <b>{audio_sec:.2f}s</b> · Inference: <b>{latency_sec:.2f}s</b></div>
+        <div>Audio: <b>{audio_sec:.2f}s</b> · Inference: <b>{latency_sec:.2f}s</b> ({DEVICE.upper()})</div>
       </div>
     </div>
     """
 
 
 @gpu_decorator
-def transcribe_voice(audio_tuple: Optional[tuple[int, np.ndarray]], use_vad: bool):
+def transcribe_voice(audio_tuple: Optional[tuple[int, np.ndarray]]):
     if audio_tuple is None:
-        empty = '<div style="padding:16px;color:#94a3b8;">Record from your microphone or upload an audio clip above.</div>'
+        empty = '<div style="padding:16px;color:#94a3b8;">Record from your microphone, upload audio, or click a sample below.</div>'
         return empty, "", ""
 
     wav, dur = preprocess_gradio_audio(audio_tuple)
     if dur < 0.15:
-        empty = '<div style="padding:16px;color:#94a3b8;">Clip too short — hold record and speak for at least 1 second.</div>'
+        empty = '<div style="padding:16px;color:#94a3b8;">Clip too short — speak for at least 1 second.</div>'
         return empty, "", ""
 
-    model = get_model()
     t0 = time.perf_counter()
-    segments, _ = model.transcribe(wav, language="en", vad_filter=use_vad)
-    tagged = " ".join(seg.text.strip() for seg in segments).strip()
+    inputs = PROCESSOR(wav, sampling_rate=TARGET_SR, return_tensors="pt")
+    model_dtype = next(MODEL.parameters()).dtype
+    input_features = inputs.input_features.to(device=MODEL.device, dtype=model_dtype)
+
+    with torch.no_grad():
+        pred_ids = MODEL.generate(
+            input_features,
+            max_new_tokens=256,
+            language="en",
+            task="transcribe",
+            repetition_penalty=1.1,
+        )
+    tagged = PROCESSOR.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
     latency = time.perf_counter() - t0
 
     plain = strip_prosody_tags(tagged)
@@ -257,10 +287,10 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
     gr.Markdown(
         """
         # 🎙️ ProsodyXQC — Prosody-Aware Speech-to-Text for LLM Dictation
-        Record directly from your **Chromebook, Mac, Windows, or phone microphone** (or upload audio).
+        Record directly from your **Chromebook, Mac, Windows, or phone microphone**, upload audio, or click one of the built-in samples below.
         Try speaking **normally**, **whispering**, sounding **frustrated/excited/urgent**, or **stressing a specific word**!
 
-        *Powered by [`zalmaytech/prosodyxqc-whisper-large-v3-turbo`](https://huggingface.co/zalmaytech/prosodyxqc-whisper-large-v3-turbo) (CTranslate2 `int8`) · [GitHub](https://github.com/zkarimi22/prosodyxqc)*
+        *Powered by [`zalmaytech/prosodyxqc-whisper-large-v3-turbo`](https://huggingface.co/zalmaytech/prosodyxqc-whisper-large-v3-turbo) (Transformers + ZeroGPU) · [GitHub](https://github.com/zkarimi22/prosodyxqc)*
         """
     )
 
@@ -271,14 +301,21 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
                 type="numpy",
                 label="Speak or Upload Audio",
             )
-            with gr.Row():
-                use_vad = gr.Checkbox(value=True, label="Filter silence (VAD)")
-                transcribe_btn = gr.Button("Transcribe with Prosody", variant="primary")
+            transcribe_btn = gr.Button("Transcribe with Prosody", variant="primary")
         with gr.Column(scale=2):
             styled_output = gr.HTML(
                 value='<div style="padding:20px;border-radius:12px;background:#0f172a;color:#94a3b8;">Your colorized prosody transcript will appear here...</div>',
                 label="Prosody-Aware Transcript",
             )
+
+    if DEMO_EXAMPLES:
+        gr.Examples(
+            examples=DEMO_EXAMPLES,
+            inputs=[audio_input],
+            outputs=[styled_output],
+            label="Click a Sample Clip to Test Instantly (then click Transcribe)",
+            cache_examples=False,
+        )
 
     with gr.Row():
         tagged_box = gr.Textbox(
@@ -319,13 +356,12 @@ with gr.Blocks(title="ProsodyXQC — Prosody-Aware STT") as demo:
 
     transcribe_btn.click(
         fn=transcribe_voice,
-        inputs=[audio_input, use_vad],
+        inputs=[audio_input],
         outputs=[styled_output, tagged_box, plain_box],
     )
-    # Also auto-transcribe as soon as mic recording finishes
     audio_input.stop_recording(
         fn=transcribe_voice,
-        inputs=[audio_input, use_vad],
+        inputs=[audio_input],
         outputs=[styled_output, tagged_box, plain_box],
     )
     compare_btn.click(
